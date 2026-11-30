@@ -1,0 +1,10 @@
+# Never commit credentials
+.env
+*.env
+ftp*.txt
+*credentials*
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

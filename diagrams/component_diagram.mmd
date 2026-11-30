@@ -1,0 +1,72 @@
+classDiagram
+    direction LR
+
+    class IndexHtml {
+        <<page>>
+        header / nav / main / sections / footer
+        data-i18n attributes
+        built-in Kazakh fallback text
+    }
+    class NotFoundHtml {
+        <<page>>
+        404.html (KK/RU/EN static)
+    }
+    class StyleCss {
+        <<stylesheet>>
+        :root custom properties (palette)
+        mobile-first layout
+        @media 768px / 1024px
+        prefers-reduced-motion
+    }
+    class I18n {
+        <<module i18n.js>>
+        +SUPPORTED: kk, ru, en
+        +DEFAULT: kk
+        +init()
+        +setLanguage(lang)
+        -loadDictionary(lang) Promise
+        -applyTranslations(dict)
+        -showError(msg)
+    }
+    class Main {
+        <<module main.js>>
+        +initMenu()
+        +initScrollSpy()
+        +initRevealAnimations()
+        +initBackToTop()
+        +initImageFallbacks()
+    }
+    class ContactForm {
+        <<module contact.js>>
+        +init()
+        -validate(fields) errors
+        -showErrors(errors)
+        -buildMailto(data) string
+    }
+    class ContentJson {
+        <<data>>
+        content/kk.json
+        content/ru.json
+        content/en.json
+    }
+    class Images {
+        <<assets>>
+        assets/img/01..06.jpg
+    }
+    class Htaccess {
+        <<server config>>
+        HTTPS redirect
+        security headers
+        ErrorDocument 404
+        charset UTF-8
+    }
+
+    IndexHtml --> StyleCss : link
+    IndexHtml --> I18n : script defer
+    IndexHtml --> Main : script defer
+    IndexHtml --> ContactForm : script defer
+    IndexHtml --> Images : img lazy
+    I18n --> ContentJson : fetch
+    ContactForm --> I18n : uses current dictionary for messages
+    Htaccess ..> IndexHtml : serves over HTTPS
+    Htaccess ..> NotFoundHtml : ErrorDocument

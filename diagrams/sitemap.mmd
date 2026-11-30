@@ -1,0 +1,19 @@
+flowchart TD
+    ROOT["index.html<br/>(single page, ?lang=kk|ru|en)"]
+    ROOT --> H["Header<br/>name · nav · KZ/RU/EN switcher"]
+    ROOT --> S1["#about<br/>Hero + About me"]
+    ROOT --> S2["#education<br/>KBTU · School · Subjects by semester"]
+    ROOT --> S3["#journey<br/>Photo timeline (6 stages)"]
+    ROOT --> S4["#achievements"]
+    ROOT --> S5["#experience<br/>Mentor · Helping Hands · Sales consultant"]
+    ROOT --> S6["#interests<br/>8 cards with external links"]
+    ROOT --> S7["#plans<br/>Future plans"]
+    ROOT --> S8["#contact<br/>Email · GitHub · Form"]
+    ROOT --> F["Footer"]
+    NF["404.html<br/>(trilingual error page)"] -.->|link home| ROOT
+    S6 -.-> E1(["kbtu.edu.kz"])
+    S6 -.-> E2(["Musrepov theatre schedule"])
+    S6 -.-> E3(["LEP Club events"])
+    S6 -.-> E4(["BTS official / Wikipedia"])
+    S5 -.-> E5(["Helping Hands GitHub repo"])
+    S8 -.-> E6(["github.com/Yenleak"])

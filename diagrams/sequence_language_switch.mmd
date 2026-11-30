@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (index.html)
+    participant I as i18n.js
+    participant LS as localStorage
+    participant S as InfinityFree server
+
+    V->>B: Opens https://<subdomain>/?lang=ru
+    B->>I: DOMContentLoaded → init()
+    I->>I: Read ?lang from URL
+    alt URL has valid lang
+        I->>I: lang = URL value
+    else no URL param
+        I->>LS: getItem("lang")
+        LS-->>I: saved value or null
+        I->>I: lang = saved value or "kk"
+    end
+    I->>S: fetch("content/ru.json")
+    alt 200 OK
+        S-->>I: JSON dictionary (UTF-8)
+        I->>B: For each [data-i18n] set textContent
+        I->>B: Set alt/aria-label/title, <html lang="ru">
+        I->>LS: setItem("lang", "ru")
+        I->>B: Update URL (?lang=ru) and active button
+    else Network error / 404
+        S-->>I: error
+        I->>B: Keep built-in Kazakh text, show error banner
+    end
+    V->>B: Clicks "EN"
+    B->>I: setLanguage("en")
+    I->>S: fetch("content/en.json")
+    S-->>I: JSON dictionary
+    I->>B: Re-render texts, <html lang="en">
+    I->>LS: setItem("lang", "en")
