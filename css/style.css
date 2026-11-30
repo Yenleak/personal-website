@@ -470,8 +470,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
 .js .reveal.visible { opacity: 1; transform: none; }
 
 /* Breakpoint: tablet and up */
-/* Very small phones: keep header on one row */
-@media (max-width: 359px) {
+/* Phones under 400px: show first name only so the header stays one row */
+@media (max-width: 399px) {
   .brand-last { display: none; }
 }
 
