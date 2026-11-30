@@ -1,0 +1,210 @@
+{
+  "meta": {
+    "title": "Yenglik Sailaukhan — personal website",
+    "description": "Yenglik Sailaukhan — Information Systems student at KBTU. Education, achievements, experience and contact."
+  },
+  "skip": "Skip to main content",
+  "nav": {
+    "menu": "Open menu",
+    "langGroup": "Choose language",
+    "about": "About",
+    "education": "Education",
+    "journey": "Life journey",
+    "achievements": "Achievements",
+    "experience": "Experience",
+    "interests": "Interests",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "Yenglik Sailaukhan",
+    "tagline": "Information Systems student at KBTU · future IT specialist and Kazakh media creator",
+    "aboutTitle": "About me",
+    "about": "I am a 3rd-year student of Information Systems at the School of Information Technology and Engineering, KBTU. I grew up in Karatogan village in the Almaty region and entered KBTU in 2024 on a full state grant. I love Kazakh literature, write poetry, and dream of combining technology with creative work in my native language.",
+    "contactBtn": "Contact me",
+    "githubBtn": "GitHub"
+  },
+  "edu": {
+    "title": "Education",
+    "kbtu": {
+      "name": "KBTU, Kazakh-British Technical University, School of Information Technology and Engineering (SITE)",
+      "major": "Major: Information Systems",
+      "years": "2024 – present, 3rd year",
+      "note": "Full 4-year state grant."
+    },
+    "school": {
+      "name": "Nurbapa Omirzakov Secondary School, Karatogan village, Raiymbek district, Almaty region",
+      "years": "2013 – 2024",
+      "note": "Graduated with the \"Altyn Belgi\" golden medal."
+    }
+  },
+  "sub": {
+    "title": "Completed subjects",
+    "inProgress": "in progress",
+    "s1t": "Semester 1",
+    "s2t": "Semester 2",
+    "s3t": "Semester 3",
+    "s4t": "Semester 4",
+    "s5t": "Semester 5",
+    "s1": {
+      "i1": "LAN1196 Foreign Language (English, Basic A2)",
+      "i2": "INFT1101 Information and Communication Technologies",
+      "i3": "HUM1101 History of Kazakhstan",
+      "i4": "MAT1245 Calculus I",
+      "i5": "MATH1203 Linear Algebra for Engineers",
+      "i6": "CSCI1103 Programming Principles I"
+    },
+    "s2": {
+      "i1": "CSCI1102 Discrete Structures",
+      "i2": "LAN1196 Foreign Language (English, Basic A2)",
+      "i3": "MAT1246 Calculus II",
+      "i4": "HUM1141 Module of Socio-Political Knowledge (political science, sociology, cultural studies, psychology)",
+      "i5": "CSCI1204 Programming Principles II"
+    },
+    "s3": {
+      "i1": "CSCI2105 Algorithms and Data Structures",
+      "i2": "CSCI3115 Computer Systems Architecture",
+      "i3": "CSCI2104 Databases",
+      "i4": "LAN1119 Russian Language",
+      "i5": "STAT2201 Statistics",
+      "i6": "PHE108 Physical Education"
+    },
+    "s4": {
+      "i1": "INFT3230 IT Audit",
+      "i2": "INFT2205 Web Development",
+      "i3": "INFT2102 IT Infrastructure and Computer Networks",
+      "i4": "CSCI2106 Object-Oriented Programming and Design",
+      "i5": "LAN1176 Professional Kazakh Language (C2)",
+      "i6": "PHE108 Physical Education"
+    },
+    "s5": {
+      "i1": "LAN1159 Abai Studies",
+      "i2": "CSCI2208 Software Development Tools",
+      "i3": "INFT4111 Fundamentals of Cybersecurity",
+      "i4": "INFT3106 Business Fundamentals for Information Systems",
+      "i5": "INFT3107 Fundamentals of Information Systems",
+      "i6": "CSCI3252 Data Collection and Preparation"
+    }
+  },
+  "journey": {
+    "title": "My life journey",
+    "p1": {
+      "cap": "Primary school",
+      "alt": "My first school years and my first book, the Alphabet (\"Alippe\")."
+    },
+    "p2": {
+      "cap": "Senior school",
+      "alt": "Senior classes at my village school."
+    },
+    "p3": {
+      "cap": "2024 · School graduation",
+      "alt": "Saying goodbye to school in the mountains of my home region."
+    },
+    "p4": {
+      "cap": "2024 · Altyn Belgi",
+      "alt": "Graduating with the golden medal and winning a full state grant to KBTU."
+    },
+    "p5": {
+      "cap": "1st year at KBTU",
+      "alt": "Successfully finishing all sessions of my first year."
+    },
+    "p6": {
+      "cap": "Now",
+      "alt": "3rd-year Information Systems student."
+    }
+  },
+  "ach": {
+    "title": "My achievements",
+    "i1": "2nd place, Ybyrai Altynsarin Readings (republican level)",
+    "i2": "2nd place, Abai Readings",
+    "i3": "1st place, Mukagali Makatayev Readings (district level)",
+    "i4": "\"Altyn Belgi\" golden medal for excellent studies (2024)",
+    "i5": "Full 4-year state grant to KBTU (2024)"
+  },
+  "exp": {
+    "title": "Experience & activities",
+    "e1": {
+      "title": "Mentor, History of Kazakhstan — KBTU",
+      "text": "I guide first-year students in History of Kazakhstan, review and assess their work and give feedback."
+    },
+    "e2": {
+      "title": "Team project \"Helping Hands\" — volunteer platform",
+      "text": "A volunteer platform built with my team for the BIS course. My role: testing and analysis; I also contributed to both frontend and backend.",
+      "link": "View project"
+    },
+    "e3": {
+      "title": "Sales consultant (part-time) — retail boutiques",
+      "text": "Customer service, consulting customers and keeping the sales floor in order."
+    }
+  },
+  "int": {
+    "title": "Interests",
+    "i1": {
+      "title": "Literature",
+      "text": "Reading; Kazakh literature is my favourite."
+    },
+    "i2": {
+      "title": "Poetry",
+      "text": "I write poems and dedications and have a small collection of my own verses."
+    },
+    "i3": {
+      "title": "Theatre",
+      "text": "My favourite theatre in Almaty is the Gabit Musrepov Kazakh Theatre for Children and Youth.",
+      "link": "Schedule"
+    },
+    "i4": {
+      "title": "Stand-up",
+      "text": "I go to LEP Club, a Kazakh-language stand-up club in Almaty.",
+      "link": "Events"
+    },
+    "i5": {
+      "title": "Korean culture & K-dramas",
+      "text": "I have been watching K-dramas for more than 6 years (about 300 finished) and dream of visiting South Korea."
+    },
+    "i6": {
+      "title": "BTS & ARMY",
+      "text": "An ARMY (BTS fan) for 3–4 years.",
+      "link1": "Official site",
+      "link2": "Who are BTS?",
+      "href2": "https://en.wikipedia.org/wiki/BTS"
+    },
+    "i7": {
+      "title": "Volleyball",
+      "text": "I was one of the best players of my school volleyball team."
+    },
+    "i8": {
+      "title": "Kazakh content & walks",
+      "text": "I enjoy Kazakh-language YouTube content and long walks that calm my mind."
+    }
+  },
+  "plans": {
+    "title": "Future plans",
+    "i1": "Work in IT in my field for at least 3–4 years and reach a strong professional level.",
+    "i2": "Study for a master's degree abroad in a second field — my childhood dream.",
+    "i3": "Work in Kazakh-language media and create more content in my native language.",
+    "i4": "Travel and see the world."
+  },
+  "con": {
+    "title": "Contact",
+    "intro": "If you would like to get in touch — write to me.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "errName": "Please enter your name.",
+    "errEmail": "Please enter a valid email address.",
+    "errMsg": "Message must be at least 10 characters.",
+    "success": "Your email app will open with the message ready to send.",
+    "mailSubject": "Message from the website",
+    "mailName": "Name",
+    "mailEmail": "Email"
+  },
+  "footer": {
+    "text": "© 2026 Yenglik Sailaukhan. Made with care in Almaty."
+  },
+  "banner": {
+    "text": "The translation file could not be loaded. Showing the Kazakh text.",
+    "close": "Close"
+  },
+  "top": "Back to top"
+}
