@@ -5,17 +5,8 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var TO = 'y_sailaukhan@kbtu.kz';
 
-  function t(dict, path, fallback) {
-    var node = dict;
-    var parts = path.split('.');
-    for (var i = 0; i < parts.length; i++) {
-      if (node && Object.prototype.hasOwnProperty.call(node, parts[i])) {
-        node = node[parts[i]];
-      } else {
-        return fallback;
-      }
-    }
-    return typeof node === 'string' ? node : fallback;
+  function t(key, fallback) {
+    return window.YS && window.YS.i18n ? window.YS.i18n.t(key, fallback) : fallback;
   }
 
   function setFieldError(input, errorEl, hasError) {
@@ -29,8 +20,6 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-
-      var dict = (window.YS && window.YS.i18n.getDict(window.YS.i18n.getLanguage())) || {};
 
       var name = document.getElementById('cfName');
       var email = document.getElementById('cfEmail');
@@ -55,10 +44,10 @@
         return;
       }
 
-      var subject = t(dict, 'con.mailSubject', 'Message from the website');
+      var subject = t('con.mailSubject', 'Message from the website');
       var body =
-        t(dict, 'con.mailName', 'Name') + ': ' + name.value.trim() + '\n' +
-        t(dict, 'con.mailEmail', 'Email') + ': ' + email.value.trim() + '\n\n' +
+        t('con.mailName', 'Name') + ': ' + name.value.trim() + '\n' +
+        t('con.mailEmail', 'Email') + ': ' + email.value.trim() + '\n\n' +
         message.value.trim();
 
       window.location.href =

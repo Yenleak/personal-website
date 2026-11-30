@@ -79,12 +79,16 @@
   }
 
   function initImageFallback() {
-    document.querySelectorAll('.tl-photo img').forEach(function (img) {
-      img.addEventListener('error', function () {
-        var photo = img.closest('.tl-photo');
+    document.querySelectorAll('.tl-photo img, .hero-photo img').forEach(function (img) {
+      function fail() {
+        var photo = img.parentElement;
         if (photo) photo.classList.add('img-missing');
         img.remove();
-      });
+      }
+      // An eager image may already have failed before this script ran.
+      // (Lazy images are skipped: some browsers report them "complete" before loading.)
+      if (img.loading !== 'lazy' && img.complete && img.naturalWidth === 0) fail();
+      else img.addEventListener('error', fail);
     });
   }
 
