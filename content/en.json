@@ -3,6 +3,10 @@
     "title": "Yenglik Sailaukhan — personal website",
     "description": "Yenglik Sailaukhan — Information Systems student at KBTU. Education, achievements, experience and contact."
   },
+  "brand": {
+    "first": "Yenglik",
+    "last": "Sailaukhan"
+  },
   "skip": "Skip to main content",
   "nav": {
     "menu": "Open menu",

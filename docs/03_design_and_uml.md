@@ -53,7 +53,7 @@ Browser ──HTTPS──► InfinityFree (Apache)
 
 - One page with anchored sections, like the minimal reference sites studied (lexfridman.com: simple top navigation and topic grouping; mihaileric.com: a concise identity block that links to work and interests).
 - Sticky header; **scroll-spy** highlights the current section (IntersectionObserver).
-- **Mobile (< 768 px):** nav collapses behind a menu button (`aria-expanded`, `aria-controls`); tapping a link closes the menu.
+- **Below 1200 px:** nav collapses behind a menu button; the language switcher always stays visible in the header (`aria-expanded`, `aria-controls`); tapping a link closes the menu.
 - Keyboard: skip-link to `<main>`, logical tab order, visible `:focus-visible` outline, `Esc` closes the mobile menu.
 
 ## 4. Language-switching mechanism
