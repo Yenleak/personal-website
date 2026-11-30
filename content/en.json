@@ -14,7 +14,8 @@
     "experience": "Experience",
     "interests": "Interests",
     "plans": "Plans",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Main navigation"
   },
   "hero": {
     "name": "Yenglik Sailaukhan",
@@ -22,7 +23,8 @@
     "aboutTitle": "About me",
     "about": "I am a 3rd-year student of Information Systems at the School of Information Technology and Engineering, KBTU. I grew up in Karatogan village in the Almaty region and entered KBTU in 2024 on a full state grant. I love Kazakh literature, write poetry, and dream of combining technology with creative work in my native language.",
     "contactBtn": "Contact me",
-    "githubBtn": "GitHub"
+    "githubBtn": "GitHub",
+    "photoAlt": "Yenglik Sailaukhan, KBTU student"
   },
   "edu": {
     "title": "Education",

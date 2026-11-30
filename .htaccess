@@ -1,14 +1,31 @@
-# Force HTTPS
+# Force HTTPS (NFR-05).
+# InfinityFree terminates SSL in front of Apache, so %{HTTPS} alone can be
+# "off" even for HTTPS visitors; checking X-Forwarded-Proto avoids a redirect loop.
 RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 AddDefaultCharset UTF-8
+AddCharset UTF-8 .json .js .css
+AddType application/json .json
+AddType image/svg+xml .svg
 
 ErrorDocument 404 /404.html
+Options -Indexes
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Cache static assets for a week (NFR-06); HTML/JSON stay fresh.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
 </IfModule>

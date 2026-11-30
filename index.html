@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">Еңлік Сайлаухан — жеке сайт</title>
   <meta name="description" content="Еңлік Сайлаухан — ҚБТУ-дың Ақпараттық жүйелер мамандығының студенті. Білімі, жетістіктері, тәжірибесі және байланыс.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
 
   <header class="site-header">
-    <nav class="site-nav" aria-label="Негізгі навигация">
+    <nav class="site-nav" aria-label="Негізгі навигация" data-i18n-aria="nav.label">
       <a class="brand" href="#about">Еңлік Сайлаухан</a>
 
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="nav.menu" aria-label="Мәзірді ашу">
@@ -53,14 +55,19 @@
         <span class="petal p3"></span>
       </div>
       <div class="container hero-inner">
-        <h1 id="aboutTitle" data-i18n="hero.name">Еңлік Сайлаухан</h1>
-        <p class="tagline" data-i18n="hero.tagline">ҚБТУ-дағы Ақпараттық жүйелер студенті · болашақ IT маманы және қазақша контент жасаушы</p>
-        <div class="card about-card reveal">
-          <h2 data-i18n="hero.aboutTitle">Мен туралы</h2>
-          <p data-i18n="hero.about">Мен ҚБТУ-дың Ақпараттық технологиялар және инженерия мектебінің «Ақпараттық жүйелер» мамандығының 3-курс студентімін. Алматы облысындағы Қаратоған ауылында өстім, 2024 жылы ҚБТУ-ға толық мемлекеттік грант негізінде түстім. Қазақ әдебиетін жақсы көремін, өлең жазамын және технологияны туған тілімдегі шығармашылық жұмыспен біріктіруді армандаимын.</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#contact" data-i18n="hero.contactBtn">Маған жазу</a>
-            <a class="btn btn-ghost" href="https://github.com/Yenleak" target="_blank" rel="noopener noreferrer" data-i18n="hero.githubBtn">GitHub</a>
+        <figure class="hero-photo reveal">
+          <img src="assets/img/06-now.jpg" alt="Еңлік Сайлаухан, ҚБТУ студенті" data-i18n-alt="hero.photoAlt" width="675" height="900" fetchpriority="high">
+        </figure>
+        <div class="hero-text">
+          <h1 id="aboutTitle" data-i18n="hero.name">Еңлік Сайлаухан</h1>
+          <p class="tagline" data-i18n="hero.tagline">ҚБТУ-дағы Ақпараттық жүйелер студенті · болашақ IT маманы және қазақша контент жасаушы</p>
+          <div class="card about-card reveal">
+            <h2 data-i18n="hero.aboutTitle">Мен туралы</h2>
+            <p data-i18n="hero.about">Мен ҚБТУ-дың Ақпараттық технологиялар және инженерия мектебінің «Ақпараттық жүйелер» мамандығының 3-курс студентімін. Алматы облысындағы Қаратоған ауылында өстім, 2024 жылы ҚБТУ-ға толық мемлекеттік грант негізінде түстім. Қазақ әдебиетін жақсы көремін, өлең жазамын және технологияны туған тілімдегі шығармашылық жұмыспен біріктіруді армандаймын.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#contact" data-i18n="hero.contactBtn">Маған жазу</a>
+              <a class="btn btn-ghost" href="https://github.com/Yenleak" target="_blank" rel="noopener noreferrer" data-i18n="hero.githubBtn">GitHub</a>
+            </div>
           </div>
         </div>
       </div>
@@ -151,37 +158,37 @@
         <ol class="timeline">
           <li class="tl-item reveal">
             <figure class="tl-card">
-              <div class="tl-photo"><img src="assets/img/01-primary-school.jpg" alt="Менің алғашқы мектеп жылдарым және менің алғашқы кітабым — «Әліппе»." data-i18n-alt="journey.p1.alt" width="800" height="600" loading="lazy"></div>
+              <div class="tl-photo"><img src="assets/img/01-primary-school.jpg" alt="Менің алғашқы мектеп жылдарым және менің алғашқы кітабым — «Әліппе»." data-i18n-alt="journey.p1.alt" width="581" height="900" loading="lazy"></div>
               <figcaption data-i18n="journey.p1.cap">Бастауыш мектеп</figcaption>
             </figure>
           </li>
           <li class="tl-item reveal">
             <figure class="tl-card">
-              <div class="tl-photo"><img src="assets/img/02-senior-school.jpg" alt="Ауыл мектебіндегі орта сыныптар." data-i18n-alt="journey.p2.alt" width="800" height="600" loading="lazy"></div>
+              <div class="tl-photo"><img src="assets/img/02-senior-school.jpg" alt="Ауыл мектебіндегі орта сыныптар." data-i18n-alt="journey.p2.alt" width="506" height="900" loading="lazy"></div>
               <figcaption data-i18n="journey.p2.cap">Орта мектеп</figcaption>
             </figure>
           </li>
           <li class="tl-item reveal">
             <figure class="tl-card">
-              <div class="tl-photo"><img src="assets/img/03-graduation.jpg" alt="Отанымның тауларында мектеппен қоштасу." data-i18n-alt="journey.p3.alt" width="800" height="600" loading="lazy"></div>
+              <div class="tl-photo"><img src="assets/img/03-graduation.jpg" alt="Отанымның тауларында мектеппен қоштасу." data-i18n-alt="journey.p3.alt" width="507" height="900" loading="lazy"></div>
               <figcaption data-i18n="journey.p3.cap">2024 · Мектеп бітіру</figcaption>
             </figure>
           </li>
           <li class="tl-item reveal">
             <figure class="tl-card">
-              <div class="tl-photo"><img src="assets/img/04-golden-medal.jpg" alt="Алтын медальмен бітіріп, ҚБТУ-ға толық мемлекеттік грант жеңіп алдым." data-i18n-alt="journey.p4.alt" width="800" height="600" loading="lazy"></div>
+              <div class="tl-photo"><img src="assets/img/04-golden-medal.jpg" alt="Алтын медальмен бітіріп, ҚБТУ-ға толық мемлекеттік грант жеңіп алдым." data-i18n-alt="journey.p4.alt" width="506" height="900" loading="lazy"></div>
               <figcaption data-i18n="journey.p4.cap">2024 · Алтын белгі</figcaption>
             </figure>
           </li>
           <li class="tl-item reveal">
             <figure class="tl-card">
-              <div class="tl-photo"><img src="assets/img/05-kbtu-first-year.jpg" alt="Бірінші курстың барлық сессияларын сәтті аяқтадым." data-i18n-alt="journey.p5.alt" width="800" height="600" loading="lazy"></div>
+              <div class="tl-photo"><img src="assets/img/05-kbtu-first-year.jpg" alt="Бірінші курстың барлық сессияларын сәтті аяқтадым." data-i18n-alt="journey.p5.alt" width="900" height="675" loading="lazy"></div>
               <figcaption data-i18n="journey.p5.cap">ҚБТУ-дағы 1-курс</figcaption>
             </figure>
           </li>
           <li class="tl-item reveal">
             <figure class="tl-card">
-              <div class="tl-photo"><img src="assets/img/06-now.jpg" alt="Ақпараттық жүйелер мамандығының 3-курс студентімін." data-i18n-alt="journey.p6.alt" width="800" height="600" loading="lazy"></div>
+              <div class="tl-photo"><img src="assets/img/06-now.jpg" alt="Ақпараттық жүйелер мамандығының 3-курс студентімін." data-i18n-alt="journey.p6.alt" width="675" height="900" loading="lazy"></div>
               <figcaption data-i18n="journey.p6.cap">Қазір</figcaption>
             </figure>
           </li>
