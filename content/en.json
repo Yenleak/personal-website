@@ -92,7 +92,7 @@
     "title": "My life journey",
     "p1": {
       "cap": "Primary school",
-      "alt": "My first school years and my first book, the Alphabet (\"Alippe\")."
+      "alt": "My first school years, holding my first book, the Kazakh alphabet primer \"Alippe\"."
     },
     "p2": {
       "cap": "Senior school",
@@ -143,7 +143,7 @@
     "title": "Interests",
     "i1": {
       "title": "Literature",
-      "text": "Reading; Kazakh literature is my favourite."
+      "text": "I love reading, especially Kazakh literature."
     },
     "i2": {
       "title": "Poetry",
@@ -151,7 +151,7 @@
     },
     "i3": {
       "title": "Theatre",
-      "text": "My favourite theatre in Almaty is the Gabit Musrepov Kazakh Theatre for Children and Youth.",
+      "text": "My favourite theatre in Almaty is the Gabit Musrepov Kazakh State Academic Theatre for Children and Youth.",
       "link": "Schedule"
     },
     "i4": {
@@ -161,11 +161,11 @@
     },
     "i5": {
       "title": "Korean culture & K-dramas",
-      "text": "I have been watching K-dramas for more than 6 years (about 300 finished) and dream of visiting South Korea."
+      "text": "I have been watching K-dramas for more than 6 years (about 300 finished) and have dreamed of visiting South Korea since childhood."
     },
     "i6": {
       "title": "BTS & ARMY",
-      "text": "An ARMY (BTS fan) for 3–4 years.",
+      "text": "An ARMY, i.e. a BTS fan, for 3–4 years.",
       "link1": "Official site",
       "link2": "Who are BTS?",
       "href2": "https://en.wikipedia.org/wiki/BTS"
@@ -188,7 +188,7 @@
   },
   "con": {
     "title": "Contact",
-    "intro": "If you would like to get in touch — write to me.",
+    "intro": "Write to me with ideas, questions or project proposals.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
