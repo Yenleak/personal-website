@@ -10,6 +10,19 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="lily" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <path d="M32 6c5 10 6 18 0 30-6-12-5-20 0-30z" opacity=".95"/>
+        <path d="M32 36C24 26 14 22 4 24c6 9 15 14 28 12z" opacity=".8"/>
+        <path d="M32 36c8-10 18-14 28-12-6 9-15 14-28 12z" opacity=".8"/>
+        <path d="M32 36c-9-4-18-2-24 6 9 3 17 1 24-6z" opacity=".6"/>
+        <path d="M32 36c9-4 18-2 24 6-9 3-17 1-24-6z" opacity=".6"/>
+      </g>
+      <path d="M32 36v24" stroke="currentColor" stroke-width="2" opacity=".5"/>
+    </symbol>
+  </svg>
+  <div class="page-bg" aria-hidden="true"></div>
   <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
 
   <header class="site-header">
@@ -40,6 +53,7 @@
           <li><a href="#achievements" data-i18n="nav.achievements">Жетістіктер</a></li>
           <li><a href="#experience" data-i18n="nav.experience">Тәжірибе</a></li>
           <li><a href="#interests" data-i18n="nav.interests">Қызығушылықтар</a></li>
+          <li><a href="#world" data-i18n="nav.world">Әлемім</a></li>
           <li><a href="#plans" data-i18n="nav.plans">Жоспарлар</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Байланыс</a></li>
         </ul>
@@ -63,6 +77,10 @@
         <div class="hero-text">
           <h1 id="aboutTitle" data-i18n="hero.name">Еңлік Сайлаухан</h1>
           <p class="tagline" data-i18n="hero.tagline">ҚБТУ-дағы Ақпараттық жүйелер студенті · болашақ IT маманы және қазақша контент жасаушы</p>
+          <blockquote class="hero-quote reveal">
+            <p data-i18n="hero.quote">Арманға жету — бір бақыт. Арманның жолында жүрген — мың бақыт.</p>
+            <footer data-i18n="hero.quoteBy">— ұстазымның сөзі</footer>
+          </blockquote>
           <div class="card about-card reveal">
             <h2 data-i18n="hero.aboutTitle">Мен туралы</h2>
             <p data-i18n="hero.about">Мен ҚБТУ-дың Ақпараттық технологиялар және инженерия мектебінде «Ақпараттық жүйелер» мамандығы бойынша 3-курста оқимын. Алматы облысындағы Қаратоған ауылында өстім, 2024 жылы ҚБТУ-ға толық мемлекеттік грантпен түстім. Қазақ әдебиетін жақсы көремін, өлең жазамын және технологияны ана тілімдегі шығармашылықпен ұштастыруды армандаймын.</p>
@@ -304,8 +322,132 @@
       </div>
     </section>
 
+    <!-- My world -->
+    <section id="world" class="section section-alt" aria-labelledby="worldTitle">
+      <div class="container">
+        <h2 id="worldTitle" data-i18n="world.title">Менің әлемім</h2>
+        <p class="section-intro" data-i18n="world.intro">Мені шабыттандыратын кітаптар, әндер, қойылымдар мен дорамалар.</p>
+
+        <h3 class="sub-title" data-i18n="world.booksTitle">Сүйікті кітаптарым</h3>
+        <div class="books">
+          <article class="book reveal">
+            <div class="book__cover book__cover--1" aria-hidden="true">
+              <svg class="book__lily" viewBox="0 0 64 64"><use href="#lily"/></svg>
+              <span class="book__cover-title" data-i18n="world.b1.title">Ақбілек</span>
+              <span class="book__cover-author" data-i18n="world.b1.author">Жүсіпбек Аймауытов</span>
+            </div>
+            <div class="book__body">
+              <h4 data-i18n="world.b1.title">Ақбілек</h4>
+              <p class="muted" data-i18n="world.b1.author">Жүсіпбек Аймауытов</p>
+              <p data-i18n="world.b1.note">Қиын тағдырға мойымаған қазақ қызының өмірі мен ерік туралы ой.</p>
+              <blockquote class="book__quote">
+                <p data-i18n="world.b1.quote">«Адам тілегенін істеуге ерікті болса, тұрмысы осындай болар ма еді? Біреу ырысты, біреу сорлы болар ма еді? Адамда ерік жоқ. Адам лажсыз елінің тілегіне бағынады...»</p>
+                <footer data-i18n="world.quoteNote">Романнан үзінді (1927, қоғамдық игілік)</footer>
+              </blockquote>
+            </div>
+          </article>
+          <article class="book reveal">
+            <div class="book__cover book__cover--2" aria-hidden="true">
+              <svg class="book__lily" viewBox="0 0 64 64"><use href="#lily"/></svg>
+              <span class="book__cover-title" data-i18n="world.b2.title">Өлгендер қайтып келмейді</span>
+              <span class="book__cover-author" data-i18n="world.b2.author">Бердібек Соқпақбаев</span>
+            </div>
+            <div class="book__body">
+              <h4 data-i18n="world.b2.title">Өлгендер қайтып келмейді</h4>
+              <p class="muted" data-i18n="world.b2.author">Бердібек Соқпақбаев</p>
+              <p data-i18n="world.b2.note">Әйелдің нәзік емес, керісінше, ең мықты әрі ең төзімді екенін еске салатын шығарма.</p>
+            </div>
+          </article>
+          <article class="book reveal">
+            <div class="book__cover book__cover--3" aria-hidden="true">
+              <svg class="book__lily" viewBox="0 0 64 64"><use href="#lily"/></svg>
+              <span class="book__cover-title" data-i18n="world.b3.title">Гауһар тас</span>
+              <span class="book__cover-author" data-i18n="world.b3.author">Дулат Исабеков</span>
+            </div>
+            <div class="book__body">
+              <h4 data-i18n="world.b3.title">Гауһар тас</h4>
+              <p class="muted" data-i18n="world.b3.author">Дулат Исабеков</p>
+              <p data-i18n="world.b3.note">Айтылмай кеткен махаббат пен арманы үзілген әйел тағдыры туралы терең әңгіме.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2 world-grid">
+          <article class="card reveal">
+            <h3 class="sub-title" data-i18n="world.songsTitle">Жүрегіме жақын әндер</h3>
+            <ul class="songs">
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Жүрегімнің ішіндегі жүрегім</span><span class="song__artist">Сәкен Майғазиев</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=%D0%A1%D3%99%D0%BA%D0%B5%D0%BD+%D0%9C%D0%B0%D0%B9%D2%93%D0%B0%D0%B7%D0%B8%D0%B5%D0%B2+%D0%96%D2%AF%D1%80%D0%B5%D0%B3%D1%96%D0%BC%D0%BD%D1%96%D2%A3+%D1%96%D1%88%D1%96%D0%BD%D0%B4%D0%B5%D0%B3%D1%96+%D0%B6%D2%AF%D1%80%D0%B5%D0%B3%D1%96%D0%BC" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Көбелек</span><span class="song__artist">Белучи</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=%D0%91%D0%B5%D0%BB%D1%83%D1%87%D0%B8+%D0%9A%D3%A9%D0%B1%D0%B5%D0%BB%D0%B5%D0%BA" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Ерке қыз</span><span class="song__artist">Жігіттер квартеті</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=%D0%96%D1%96%D0%B3%D1%96%D1%82%D1%82%D0%B5%D1%80+%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B5%D1%82%D1%96+%D0%95%D1%80%D0%BA%D0%B5+%D2%9B%D1%8B%D0%B7" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Сағыныш</span><span class="song__artist">Sadraddin feat. Bakr</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=Sadraddin+feat.+Bakr+%D0%A1%D0%B0%D2%93%D1%8B%D0%BD%D1%8B%D1%88" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Ана</span><span class="song__artist">Sadraddin</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=Sadraddin+%D0%90%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Кездесіп қалайық</span><span class="song__artist">Абзал Утешов</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=%D0%90%D0%B1%D0%B7%D0%B0%D0%BB+%D0%A3%D1%82%D0%B5%D1%88%D0%BE%D0%B2+%D0%9A%D0%B5%D0%B7%D0%B4%D0%B5%D1%81%D1%96%D0%BF+%D2%9B%D0%B0%D0%BB%D0%B0%D0%B9%D1%8B%D2%9B" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Үнсіз жүрек</span><span class="song__artist">Қайрат Нұртас</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=%D2%9A%D0%B0%D0%B9%D1%80%D0%B0%D1%82+%D0%9D%D2%B1%D1%80%D1%82%D0%B0%D1%81+%D2%AE%D0%BD%D1%81%D1%96%D0%B7+%D0%B6%D2%AF%D1%80%D0%B5%D0%BA" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+              <li class="song">
+                <span class="song__icon" aria-hidden="true">♪</span>
+                <span class="song__text"><span class="song__title">Мені күт</span><span class="song__artist">Ернар Амандық</span></span>
+                <a class="song__link" href="https://www.youtube.com/results?search_query=%D0%95%D1%80%D0%BD%D0%B0%D1%80+%D0%90%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B%D2%9B+%D0%9C%D0%B5%D0%BD%D1%96+%D0%BA%D2%AF%D1%82" target="_blank" rel="noopener noreferrer" data-i18n="world.listen">Тыңдау</a>
+              </li>
+            </ul>
+          </article>
+          <div class="world-col">
+            <article class="card poem-card reveal">
+              <h3 class="sub-title" data-i18n="world.poemTitle">Ең сүйікті өлеңім</h3>
+              <p class="poem-card__name" data-i18n="world.poemName">«Өз-өзіңді жақсы көр»</p>
+              <p class="muted" data-i18n="world.poemAuthor">Мұқағали Мақатаев</p>
+              <p data-i18n="world.poemNote">Өзіңді бағалауға, кешірімді болуға және жақсылық жасауға үйрететін өлең. Әр оқыған сайын күш береді.</p>
+              <a class="text-link" href="https://www.google.com/search?q=%D0%9C%D2%B1%D2%9B%D0%B0%D2%93%D0%B0%D0%BB%D0%B8+%D0%9C%D0%B0%D2%9B%D0%B0%D1%82%D0%B0%D0%B5%D0%B2+%D3%A8%D0%B7-%D3%A9%D0%B7%D1%96%D2%A3%D0%B4%D1%96+%D0%B6%D0%B0%D2%9B%D1%81%D1%8B+%D0%BA%D3%A9%D1%80" target="_blank" rel="noopener noreferrer" data-i18n="world.poemLink">Өлеңді оқу</a>
+            </article>
+            <article class="card reveal">
+              <h3 class="sub-title" data-i18n="world.dramasTitle">Ең сүйікті K-дорамаларым</h3>
+              <ol class="rank-list">
+                <li><span data-i18n="world.d1">Тышқан</span> <span class="muted">· 2021</span></li>
+                <li><span data-i18n="world.d2">Күн ұрпақтары</span> <span class="muted">· 2016</span></li>
+                <li><span data-i18n="world.d3">Өмір саған мандарин сыйлағанда</span> <span class="muted">· 2025</span></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+
+        <h3 class="sub-title" data-i18n="world.playsTitle">Есімде қалған қойылымдар</h3>
+        <div class="grid-3 plays">
+          <article class="play reveal"><div class="play__curtain" aria-hidden="true"></div><h4 data-i18n="world.p1">Қызыл орамалды шынарым</h4><p class="muted" data-i18n="world.p1by">Шыңғыс Айтматов шығармасы бойынша</p></article>
+          <article class="play reveal"><div class="play__curtain" aria-hidden="true"></div><h4 data-i18n="world.p2">Қоштасқым келмейді</h4><p class="muted" data-i18n="world.p2by">Жүрек тебірентетін қойылым</p></article>
+          <article class="play reveal"><div class="play__curtain" aria-hidden="true"></div><h4 data-i18n="world.p3">Еңлік – Кебек</h4><p class="muted" data-i18n="world.p3by">Мұхтар Әуезов. Бас кейіпкер — менің есімдесім</p></article>
+        </div>
+      </div>
+    </section>
+
     <!-- Plans -->
-    <section id="plans" class="section section-alt" aria-labelledby="plansTitle">
+    <section id="plans" class="section" aria-labelledby="plansTitle">
       <div class="container">
         <h2 id="plansTitle" data-i18n="plans.title">Болашақ жоспарлар</h2>
         <ol class="plans-list card reveal">

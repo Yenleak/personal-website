@@ -19,7 +19,8 @@
     "interests": "Interests",
     "plans": "Plans",
     "contact": "Contact",
-    "label": "Main navigation"
+    "label": "Main navigation",
+    "world": "My world"
   },
   "hero": {
     "name": "Yenglik Sailaukhan",
@@ -28,7 +29,9 @@
     "about": "I am a 3rd-year student of Information Systems at the School of Information Technology and Engineering, KBTU. I grew up in Karatogan village in the Almaty region and entered KBTU in 2024 on a full state grant. I love Kazakh literature, write poetry, and dream of combining technology with creative work in my native language.",
     "contactBtn": "Contact me",
     "githubBtn": "GitHub",
-    "photoAlt": "Yenglik Sailaukhan, KBTU student"
+    "photoAlt": "Yenglik Sailaukhan, KBTU student",
+    "quote": "Reaching a dream is one happiness. Walking the road to a dream is a thousand.",
+    "quoteBy": "— words of my teacher"
   },
   "edu": {
     "title": "Education",
@@ -182,6 +185,46 @@
       "title": "Kazakh content & walks",
       "text": "I enjoy Kazakh-language YouTube content and long walks that calm my mind."
     }
+  },
+  "world": {
+    "title": "My world",
+    "intro": "Books, songs, plays and dramas that inspire me.",
+    "booksTitle": "Favourite books",
+    "b1": {
+      "title": "Akbilek",
+      "author": "Zhusipbek Aimauytov",
+      "note": "The life of a Kazakh girl who is not broken by hardship, and a reflection on free will.",
+      "quote": "“If people were free to do as they wish, would life be like this? Would one be fortunate and another miserable? People have no free will. They obey the wishes of their community...”"
+    },
+    "b2": {
+      "title": "The Dead Do Not Return",
+      "author": "Berdibek Sokpakbayev",
+      "note": "A book that reminds me a woman is not fragile at all, but the strongest and most resilient."
+    },
+    "b3": {
+      "title": "The Diamond",
+      "author": "Dulat Issabekov",
+      "note": "A deep story of unspoken love and of a woman whose dream was cut short."
+    },
+    "quoteNote": "Excerpt from the novel (1927, public domain), translated",
+    "songsTitle": "Songs close to my heart",
+    "listen": "Listen",
+    "dramasTitle": "My favourite K-dramas",
+    "d1": "Mouse",
+    "d2": "Descendants of the Sun",
+    "d3": "When Life Gives You Tangerines",
+    "playsTitle": "Plays I remember",
+    "p1": "My Poplar in a Red Kerchief",
+    "p1by": "Based on Chingiz Aitmatov",
+    "p2": "I Don’t Want to Say Goodbye",
+    "p2by": "A deeply moving performance",
+    "p3": "Yenglik – Kebek",
+    "p3by": "Mukhtar Auezov. The heroine shares my name",
+    "poemTitle": "My favourite poem",
+    "poemName": "“Love Yourself”",
+    "poemAuthor": "Mukagali Makatayev",
+    "poemNote": "A poem that teaches self-respect, forgiveness and kindness. It gives me strength every time I read it.",
+    "poemLink": "Read the poem"
   },
   "plans": {
     "title": "Future plans",

@@ -27,6 +27,12 @@ Full text for every item lives in `content/kk.json`, `content/ru.json`, `content
 | C-13 | Footer | Copyright line, "made with" note `footer.*` | ✍️ | ✍️ | ✍️ | Me |
 | C-14 | 404 page | Message and link `notfound.*` (trilingual on one page) | ✍️ | ✍️ | ✍️ | Me |
 | C-15 | Poems | One of my poems | ⏳ | ⏳ | ⏳ | Future enhancement (X5) |
+| C-16 | Hero | Favourite quote `hero.quote`, `hero.quoteBy` | ✍️ | ✍️ | ✍️ | Words of my Software Engineering teacher (attributed as "my teacher"; name added only with his permission) |
+| C-17 | My world | Books: titles, authors, my short notes `world.b1…b3` | ✍️ | ✍️ | ✍️ | Me |
+| C-18 | My world | Excerpt from *Akbilek* `world.b1.quote` | ✅ original Kazakh | ✍️ translated | ✍️ translated | Zh. Aimauytov, 1927; author died 1931 → public domain in Kazakhstan (life + 70 years) |
+| C-19 | My world | 8 favourite songs: title + artist + YouTube search link | ✅ | ✅ (proper names) | ✅ (proper names) | Me; titles checked against public listings |
+| C-20 | My world | Favourite poem: title, author, my note `world.poem*` | ✍️ | ✍️ | ✍️ | Me (no poem text reproduced) |
+| C-21 | My world | Top-3 K-dramas, 3 plays `world.d*`, `world.p*` | ✍️ | ✍️ | ✍️ | Me |
 
 All rows marked ✍️ become ✅ only after I personally read the final string in that language on the deployed site (Task 05 rule: untranslated or misleading text counts as an incomplete requirement).
 
@@ -50,8 +56,18 @@ All rows marked ✍️ become ✅ only after I personally read the final string 
 | A-14 | Link: BTS explained | Wikipedia (EN/RU/KK article) | Wikimedia | CC BY-SA | Linking only | Explains who BTS are for visitors who don't know |
 | A-15 | Link: Helping Hands repository | https://github.com/kunesbaykazyna/VolunteerPlatform | Team repository (owner: teammate) | Team | Public repo; team agreed project can be shown ✅ (to confirm with teammate) | I describe only my own role |
 | A-16 | Link: my GitHub | https://github.com/Yenleak | Me | Me | ✅ | |
+| A-17 | Background illustration (lavender hills at sunrise) | `assets/bg-landscape.svg` | Drawn in SVG for this project (AI-assisted, Claude) | Me | Original | Replaces reference pictures I liked: those were third-party artworks with unknown authors, so they were **not** used |
+| A-18 | Lily ornaments, book-cover designs, stage-curtain cards | inline SVG / CSS | Drawn for this project | Me | Original | Real book covers and theatre posters are publishers'/theatre's property, so **not** copied |
+| A-19 | Song links | YouTube search URLs | YouTube | — | Linking only | No audio, lyrics or cover art copied |
+| A-20 | Poem link | Search URL | — | — | Linking only | Poem by M. Makatayev (d. 1976) is under copyright: text **not** published |
 
-No third-party photographs, logos or artwork (e.g. BTS photos, theatre posters) are copied onto the site; I only link to the official pages.
+No third-party photographs, logos or artwork (e.g. BTS photos, theatre posters, book covers) are copied onto the site; I only link to the official pages.
+
+**Copyright decisions for "My world" (3 December 2026):**
+- *Book covers and full e-book files:* not published. Covers belong to publishers; *Өлгендер қайтып келмейді* (B. Sokpakbayev, d. 1991) and *Гауһар тас* (D. Issabekov, living author) are under copyright, so hosting their full texts would be infringement. Original CSS "covers" are used instead.
+- *Quotes:* only the *Akbilek* excerpt is published (public domain). For the two copyrighted books I wrote a one-sentence note in my own words instead of quoting.
+- *Favourite poem:* title, author and my note only, with a search link; the text is not reproduced.
+- *Song lyrics:* not published; title, artist and a search link only.
 
 ## 3. Classification of personal details
 
@@ -77,6 +93,8 @@ No third-party photographs, logos or artwork (e.g. BTS photos, theatre posters) 
 | Photos of myself (6) | **Public** | My choice; EXIF/GPS removed |
 | Photos of other people | **Omitted** | No other identifiable person is shown; would need their permission |
 | Teammates' names (Helping Hands) | **Omitted** | Not published without their consent; repository link only |
+| My teacher's name (author of the hero quote) | **Omitted** until he agrees | Quote attributed as "my teacher"; another person's name needs permission |
+| Exact date of birth | **Omitted** | Private identifier (helps identity theft); not needed |
 
 ## 4. Privacy and ethical risk assessment
 

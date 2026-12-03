@@ -45,6 +45,7 @@ Browser ──HTTPS──► InfinityFree (Apache)
 | `#achievements` | List of 5 achievement cards with small icons | FR-07 |
 | `#experience` | 3 experience cards (mentor, Helping Hands, sales consultant) | FR-08 |
 | `#interests` | Grid of 8 interest cards; some with an external link | FR-09 |
+| `#world` | "My world": 3 books (CSS covers, *Akbilek* excerpt), 8 songs with search links, favourite poem, top-3 K-dramas, 3 plays | FR-09 (extension) |
 | `#plans` | 4 short plan items | FR-10 |
 | `#contact` | Email link, GitHub link, contact form with inline validation | FR-11 |
 | Footer | © 2026 Yenglik Sailaukhan, back-to-top button | FR-14 |
@@ -130,6 +131,7 @@ All content I publish is public by choice, so no restricted area is needed. Buil
 | `--muted` | `#5E5670` | Secondary text |
 
 Typography: system font stack (`system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`) with good Cyrillic and Kazakh support; serif accent for headings (`Georgia, "Times New Roman", serif`).
+Background: an original SVG illustration (`assets/bg-landscape.svg`, 35 KB): lavender hills and a flower field at sunrise, fixed behind the content under a light wash so text keeps ≥ 4.5:1 contrast; cards are 90 % white. Lily ornaments (inline SVG) mark section titles. Hero shows a favourite quote in serif italic.
 Animations: gentle fade/slide-in of cards on scroll, hover lift on cards; disabled when `prefers-reduced-motion: reduce`.
 
 ## 8. Low-fidelity wireframes
@@ -233,7 +235,7 @@ Menu open (☰ tapped):
 | Component | Origin | Licence | Notes |
 |-----------|--------|---------|-------|
 | HTML/CSS/JS code | Generated with Bolt.new from my prompt, then reviewed, edited and owned by me | Original project code (MIT licence for the repository) | All generated code was inspected (Task 04) |
-| Icons | Inline SVG drawn for this project | Original | No icon library |
+| Icons, lily ornaments, background illustration | Inline SVG / `assets/bg-landscape.svg`, drawn for this project | Original | No icon library or stock images |
 | Fonts | System fonts | Provided by the OS | No web-font download |
 | Photos | My own | All rights reserved, © Yenglik Sailaukhan | Not covered by the MIT licence |
 | External sites | Linked only | — | No content copied |
