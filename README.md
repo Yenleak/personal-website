@@ -34,8 +34,8 @@ See [`AGENTS.md`](AGENTS.md) for the full repository map, commands and conventio
 | Task 02 Content, privacy & ethics | [`docs/02_content_privacy_ethics.md`](docs/02_content_privacy_ethics.md) |
 | Task 03 Design & UML | [`docs/03_design_and_uml.md`](docs/03_design_and_uml.md), [`diagrams/`](diagrams/) |
 | Task 04 Implementation | [`prompts/01_bolt_initial_prompt.md`](prompts/01_bolt_initial_prompt.md), [`docs/04_implementation_log.md`](docs/04_implementation_log.md) |
-| Task 06 Testing | `docs/06_test_report.md` _(in progress)_ |
-| Task 07 AI review | `docs/07_ai_review.md` _(in progress)_ |
+| Task 06 Testing | [`docs/06_test_report.md`](docs/06_test_report.md), [`tests/run_tests.py`](tests/run_tests.py) |
+| Task 07 AI review | [`docs/07_ai_review.md`](docs/07_ai_review.md), [`evidence/`](evidence/) |
 
 ## Licence
 Code: MIT. Photos in `assets/img/` © Yenglik Sailaukhan, all rights reserved; not covered by the MIT licence.

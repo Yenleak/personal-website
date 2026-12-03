@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="meta.title">Еңлік Сайлаухан — жеке сайт</title>
   <meta name="description" content="Еңлік Сайлаухан — ҚБТУ-дың Ақпараттық жүйелер мамандығының студенті. Білімі, жетістіктері, тәжірибесі және байланыс.">
-  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/boot.js"></script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -71,17 +71,17 @@
         <span class="petal p3"></span>
       </div>
       <div class="container hero-inner">
-        <figure class="hero-photo reveal">
+        <figure class="hero-photo">
           <img src="assets/img/06-now.jpg" alt="Еңлік Сайлаухан, ҚБТУ студенті" data-i18n-alt="hero.photoAlt" width="675" height="900" fetchpriority="high">
         </figure>
         <div class="hero-text">
           <h1 id="aboutTitle" data-i18n="hero.name">Еңлік Сайлаухан</h1>
           <p class="tagline" data-i18n="hero.tagline">ҚБТУ-дағы Ақпараттық жүйелер студенті · болашақ IT маманы және қазақша контент жасаушы</p>
-          <blockquote class="hero-quote reveal">
+          <blockquote class="hero-quote">
             <p data-i18n="hero.quote">Арманға жету — бір бақыт. Арманның жолында жүрген — мың бақыт.</p>
             <footer data-i18n="hero.quoteBy">— ұстазымның сөзі</footer>
           </blockquote>
-          <div class="card about-card reveal">
+          <div class="card about-card">
             <h2 data-i18n="hero.aboutTitle">Мен туралы</h2>
             <p data-i18n="hero.about">Мен ҚБТУ-дың Ақпараттық технологиялар және инженерия мектебінде «Ақпараттық жүйелер» мамандығы бойынша 3-курста оқимын. Алматы облысындағы Қаратоған ауылында өстім, 2024 жылы ҚБТУ-ға толық мемлекеттік грантпен түстім. Қазақ әдебиетін жақсы көремін, өлең жазамын және технологияны ана тілімдегі шығармашылықпен ұштастыруды армандаймын.</p>
             <div class="btn-row">
@@ -305,7 +305,7 @@
             <p data-i18n="int.i6.text">3–4 жылдан бері ARMY-мін, яғни BTS тобының жанкүйерімін.</p>
             <p class="link-row">
               <a class="text-link" href="https://bts.ibighit.com/eng/" target="_blank" rel="noopener noreferrer" data-i18n="int.i6.link1">Ресми сайт</a>
-              <a class="text-link" href="https://en.wikipedia.org/wiki/BTS" target="_blank" rel="noopener noreferrer" data-i18n="int.i6.link2" data-i18n-href="int.i6.href2">BTS кім?</a>
+              <a class="text-link" href="https://ru.wikipedia.org/wiki/BTS" target="_blank" rel="noopener noreferrer" data-i18n="int.i6.link2" data-i18n-href="int.i6.href2">BTS кім?</a>
             </p>
           </article>
           <article class="card icon-card reveal">
@@ -471,21 +471,21 @@
         <form id="contactForm" class="card contact-form" novalidate>
           <div class="field">
             <label for="cfName" data-i18n="con.name">Атыңыз</label>
-            <input type="text" id="cfName" name="name" autocomplete="name" required aria-describedby="errName">
+            <input type="text" id="cfName" name="name" autocomplete="name" required>
             <p class="field-error" id="errName" data-i18n="con.errName">Атыңызды енгізіңіз.</p>
           </div>
           <div class="field">
             <label for="cfEmail" data-i18n="con.email">Электрондық пошта</label>
-            <input type="email" id="cfEmail" name="email" autocomplete="email" required aria-describedby="errEmail">
+            <input type="email" id="cfEmail" name="email" autocomplete="email" required>
             <p class="field-error" id="errEmail" data-i18n="con.errEmail">Жарамды электрондық пошта мекенжайын енгізіңіз.</p>
           </div>
           <div class="field">
             <label for="cfMessage" data-i18n="con.message">Хабарлама</label>
-            <textarea id="cfMessage" name="message" rows="5" required aria-describedby="errMsg"></textarea>
+            <textarea id="cfMessage" name="message" rows="5" maxlength="1500" required></textarea>
             <p class="field-error" id="errMsg" data-i18n="con.errMsg">Хабарлама кемінде 10 таңбадан тұруы керек.</p>
           </div>
           <button type="submit" class="btn btn-primary" data-i18n="con.send">Жіберу</button>
-          <p class="form-success" id="formSuccess" role="status" data-i18n="con.success">Электрондық пошта қосымшаңыз дайын хабарламамен ашылады.</p>
+          <p class="form-success" id="formSuccess" role="status" data-i18n="con.success">Пошта қосымшасы дайын хатпен ашылуы керек. Ештеңе ашылмаса, y_sailaukhan@kbtu.kz адресіне жазыңыз.</p>
         </form>
       </div>
     </section>
@@ -495,8 +495,8 @@
     <p data-i18n="footer.text">© 2026 Еңлік Сайлаухан. Алматыда ықыласпен жасалды.</p>
   </footer>
 
-  <div class="i18n-banner" id="i18nBanner" role="status" hidden>
-    <span data-i18n="banner.text">Тіл файлын жүктеу мүмкін болмады. Қазақша мәтін көрсетілген.</span>
+  <div class="i18n-banner" id="i18nBanner" role="alert" hidden>
+    <span><span lang="kk">Аударма жүктелмеді, қазақша мәтін көрсетілген.</span> <span lang="ru">Не удалось загрузить перевод, показан казахский текст.</span> <span lang="en">Translation could not be loaded; showing Kazakh text.</span></span>
     <button type="button" class="banner-close" id="bannerClose" data-i18n-aria="banner.close" aria-label="Жабу">&times;</button>
   </div>
 

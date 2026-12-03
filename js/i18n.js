@@ -95,7 +95,10 @@
     ATTRS.forEach(function (pair) {
       document.querySelectorAll('[' + pair[0] + ']').forEach(function (el) {
         var key = el.getAttribute(pair[0]);
-        if (Object.prototype.hasOwnProperty.call(dict, key)) el.setAttribute(pair[1], dict[key]);
+        if (!Object.prototype.hasOwnProperty.call(dict, key)) return;
+        // URLs from content files must be https (never javascript:, data:, ...)
+        if (pair[1] === 'href' && !/^https:\/\//i.test(dict[key])) return;
+        el.setAttribute(pair[1], dict[key]);
       });
     });
     if (dict['meta.title']) document.title = dict['meta.title'];
@@ -103,11 +106,12 @@
     if (desc && dict['meta.description']) desc.setAttribute('content', dict['meta.description']);
   }
 
-  function updateChrome(lang) {
+  function updateChrome(lang, updateUrl) {
     document.documentElement.lang = lang;
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
+    if (updateUrl === false) return;
     try {
       var url = new URL(window.location.href);
       url.searchParams.set('lang', lang);
@@ -120,10 +124,13 @@
     if (banner) banner.hidden = !show;
   }
 
-  function render(lang) {
+  // persist=false is used for the Kazakh fallback after a failed load, so a
+  // temporary network error does not overwrite the visitor's saved choice.
+  function render(lang, persist) {
     currentLang = lang;
     applyDict(dictionaries[lang]);
-    updateChrome(lang);
+    updateChrome(lang, persist !== false);
+    if (persist === false) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch (e) { /* ignore */ }
@@ -145,7 +152,7 @@
       .catch(function () {
         if (requested === lang && lang !== DEFAULT_LANG) {
           // Requested language unavailable: stay on Kazakh fallback.
-          render(DEFAULT_LANG);
+          render(DEFAULT_LANG, false);
           showBanner(true);
         }
         // kk.json failure is harmless: the HTML snapshot is complete.

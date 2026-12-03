@@ -12,6 +12,10 @@
   function setFieldError(input, errorEl, hasError) {
     input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
     errorEl.classList.toggle('show', hasError);
+    // Reference the message only while it is visible, otherwise screen
+    // readers announce an error on first focus (NFR-03).
+    if (hasError) input.setAttribute('aria-describedby', errorEl.id);
+    else input.removeAttribute('aria-describedby');
   }
 
   function initForm() {
@@ -46,8 +50,8 @@
 
       var subject = t('con.mailSubject', 'Message from the website');
       var body =
-        t('con.mailName', 'Name') + ': ' + name.value.trim() + '\n' +
-        t('con.mailEmail', 'Email') + ': ' + email.value.trim() + '\n\n' +
+        t('con.mailName', 'Name') + ': ' + name.value.trim() + '\r\n' +
+        t('con.mailEmail', 'Email') + ': ' + email.value.trim() + '\r\n\r\n' +
         message.value.trim();
 
       window.location.href =
@@ -55,8 +59,9 @@
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(body);
 
+      // We cannot know whether a mail app opened, so keep the text in the
+      // form and show the address as a fallback (FR-11 AC-11d).
       success.classList.add('show');
-      form.reset();
     });
   }
 

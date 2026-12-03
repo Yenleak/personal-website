@@ -1,0 +1,157 @@
+{
+  "base": "http://localhost:8765",
+  "results": [
+    {
+      "id": "T01",
+      "name": "Navigation links and sticky header",
+      "requirements": "FR-01 (AC-01a, AC-01b)",
+      "expected": "Each of the 9 nav links brings its section to the top; header is sticky",
+      "actual": "9/9 sections reached; header position = sticky",
+      "result": "PASS"
+    },
+    {
+      "id": "T02",
+      "name": "Active section highlighted in navigation",
+      "requirements": "FR-01 (AC-01c)",
+      "expected": "Link #interests is marked active when that section is in view",
+      "actual": "active links: ['#interests']",
+      "result": "PASS"
+    },
+    {
+      "id": "T03",
+      "name": "Language switching KK → RU → EN → KK",
+      "requirements": "FR-02 (AC-02b, AC-02c), Task 05",
+      "expected": "All text, alt texts and page title match the selected dictionary; back to Kazakh restores Kazakh",
+      "actual": "ru: 175/175 strings, title ok; en: 175/175 strings, title ok; kk: 175/175 strings, title ok",
+      "result": "PASS"
+    },
+    {
+      "id": "T04",
+      "name": "Language persistence, ?lang= and default",
+      "requirements": "FR-03 (AC-03a–d)",
+      "expected": "RU survives reload; ?lang=en shows English and is saved; first visit is Kazakh; <html lang> follows",
+      "actual": "after reload: ru; ?lang=en → ['en', 'en']; new visitor: kk",
+      "result": "PASS"
+    },
+    {
+      "id": "T05",
+      "name": "Language switcher visible without opening the menu",
+      "requirements": "FR-02 (AC-02a), NFR-02",
+      "expected": "ҚАЗ/РУС/ENG buttons visible in the header at 320–1440 px",
+      "actual": "320px:yes, 375px:yes, 768px:yes, 1024px:yes, 1440px:yes",
+      "result": "PASS"
+    },
+    {
+      "id": "T06",
+      "name": "Responsive layout at 5 widths × 3 languages",
+      "requirements": "NFR-01",
+      "expected": "No horizontal scroll at 320, 375, 768, 1024, 1440 px in KK/RU/EN; header stays one row",
+      "actual": "15/15 combinations without overflow; header height [57] px",
+      "result": "PASS"
+    },
+    {
+      "id": "T07",
+      "name": "Mobile menu button",
+      "requirements": "FR-12 (AC-12a–c)",
+      "expected": "Menu toggles with aria-expanded; closes after choosing a link and on Esc",
+      "actual": "aria-expanded false→true; links visible=True; after link=false; after Esc=false",
+      "result": "PASS"
+    },
+    {
+      "id": "T08",
+      "name": "Links and assets",
+      "requirements": "FR-09 (AC-09b), FR-06",
+      "expected": "All #anchors exist; all images/CSS/JS/JSON load (no 4xx); every external link opens in a new tab with rel=noopener noreferrer",
+      "actual": "broken anchors 0, failed requests 0, broken images 0, external links 16 (unsafe 0)",
+      "result": "PASS"
+    },
+    {
+      "id": "T09",
+      "name": "Contact form validation and mailto",
+      "requirements": "FR-11 (AC-11b–d)",
+      "expected": "Empty submit → 3 Russian error messages + aria-invalid; bad email/short message → errors; valid data → mail app opened (mailto) with fallback hint, typed text kept, nothing sent to a server",
+      "actual": "empty: 3 errors (Пожалуйста, введите ваше имя.), aria-invalid=3; invalid data: 2 errors; valid: mailto opened, hint with fallback address shown, text kept",
+      "result": "PASS"
+    },
+    {
+      "id": "T10",
+      "name": "Accessibility structure and keyboard",
+      "requirements": "NFR-03",
+      "expected": "One h1; header/nav/main/footer; all images have alt; all fields labelled; no heading jumps; named buttons; first Tab = skip link",
+      "actual": "{'h1': 1, 'landmarks': True, 'imgNoAlt': 0, 'unlabeled': 0, 'skip': True, 'headingJumps': 0, 'buttonsNoName': 0}; first Tab → 'skip-link #main'",
+      "result": "PASS"
+    },
+    {
+      "id": "T11",
+      "name": "Colour contrast (WCAG AA ≥ 4.5:1)",
+      "requirements": "NFR-03",
+      "expected": "Every main text/background pair ≥ 4.5:1",
+      "actual": "body text on card 14.31:1; muted text on card 6.91:1; link/primary on card 6.46:1; white on primary button 6.46:1; quote text on lavender 8.07:1; muted on page wash 6.07:1",
+      "result": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "Error handling",
+      "requirements": "FR-13 (AC-13a–c)",
+      "expected": "Blocked ru.json → trilingual banner + Kazakh fallback; blocked photo → styled placeholder; blocked i18n.js → page still fully visible; 404 page with link home",
+      "actual": "banner shown=True, page lang=kk ('Білім'); placeholders=1; without i18n.js hidden cards=0; 404 page loaded (HTTP 200)",
+      "result": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "prefers-reduced-motion",
+      "requirements": "NFR-03",
+      "expected": "With reduced motion all content is visible immediately (no fade-in)",
+      "actual": "0 elements not fully visible",
+      "result": "PASS"
+    },
+    {
+      "id": "T14",
+      "name": "UTF-8 and Kazakh letters",
+      "requirements": "NFR-09, Task 05",
+      "expected": "Document charset UTF-8; Kazakh-specific letters render",
+      "actual": "charset=UTF-8; Kazakh letters found: әғқңөұүһі (9/9)",
+      "result": "PASS"
+    },
+    {
+      "id": "T15",
+      "name": "Privacy: no trackers, cookies or personal identifiers",
+      "requirements": "NFR-04, Task 02",
+      "expected": "No third-party requests, no cookies, no phone numbers or 12-digit IIN in the page",
+      "actual": "third-party requests 0, cookies 0, phone patterns 0, IIN patterns 0",
+      "result": "PASS"
+    },
+    {
+      "id": "T16",
+      "name": "Performance budget",
+      "requirements": "NFR-06",
+      "expected": "Each photo ≤ 200 KB; whole page ≤ 1.5 MB; below-the-fold images lazy-loaded",
+      "actual": "largest photo 132 KB; total page weight 597 KB; lazy images 6/7; DOMContentLoaded 50 ms (local)",
+      "result": "PASS"
+    },
+    {
+      "id": "T17",
+      "name": "No console errors in a full session",
+      "requirements": "NFR-07, NFR-08",
+      "expected": "Switching languages and scrolling the whole page produces no JavaScript errors (Chrome)",
+      "actual": "0 errors",
+      "result": "PASS"
+    },
+    {
+      "id": "T18",
+      "name": "Content completeness, no grades",
+      "requirements": "FR-04–FR-10, FR-15, AC-05b, NFR-04",
+      "expected": "5 semesters (5th in progress), 6 photos in order, 5 achievements, 3 experience, 8 interests, 4 plans, 3 books, 8 songs, 3 plays; no grades/GPA",
+      "actual": "{'semesters': 5, 'inProgress': True, 'photos': '01,02,03,04,05,06', 'achievements': 5, 'experience': 3, 'interests': 8, 'plans': 4, 'books': 3, 'songs': 8, 'plays': 3, 'gradeWords': 0}",
+      "result": "PASS"
+    },
+    {
+      "id": "T19",
+      "name": "Back-to-top button",
+      "requirements": "FR-14 (AC-14)",
+      "expected": "Hidden at the top, visible after scrolling, returns to top and moves focus to the header",
+      "actual": "hidden at top=True, shown after scroll=True, scrollY after click=0, focus=brand",
+      "result": "PASS"
+    }
+  ]
+}

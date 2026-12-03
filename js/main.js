@@ -18,7 +18,7 @@
       panel.classList.toggle('open', !open);
     });
 
-    panel.querySelectorAll('a, .lang-btn').forEach(function (el) {
+    panel.querySelectorAll('a').forEach(function (el) {
       el.addEventListener('click', close);
     });
 
@@ -56,6 +56,10 @@
   function initReveal() {
     var items = document.querySelectorAll('.reveal');
     if (!items.length) return;
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -74,7 +78,11 @@
       btn.hidden = window.scrollY <= 600;
     }, { passive: true });
     btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Move keyboard focus back to the top of the page (first header link).
+      var brand = document.querySelector('.brand');
+      if (brand) brand.focus({ preventScroll: true });
     });
   }
 
@@ -82,7 +90,11 @@
     document.querySelectorAll('.tl-photo img, .hero-photo img').forEach(function (img) {
       function fail() {
         var photo = img.parentElement;
-        if (photo) photo.classList.add('img-missing');
+        if (photo) {
+          photo.classList.add('img-missing');
+          photo.setAttribute('role', 'img');
+          photo.setAttribute('aria-label', img.alt);
+        }
         img.remove();
       }
       // An eager image may already have failed before this script ran.
@@ -93,11 +105,16 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    window.YS.i18n.init();
-    initMenu();
-    initScrollSpy();
-    initReveal();
-    initToTop();
-    initImageFallback();
+    // Each feature starts independently: one failure (e.g. i18n.js not
+    // uploaded) must not leave the page hidden or the menu broken (FR-13).
+    [initReveal, initMenu, initScrollSpy, initToTop, initImageFallback].forEach(function (fn) {
+      try { fn(); } catch (e) { console.error(e); }
+    });
+    if (window.YS && window.YS.i18n) {
+      window.YS.i18n.init();
+    } else {
+      var banner = document.getElementById('i18nBanner');
+      if (banner) banner.hidden = false;
+    }
   });
 })();

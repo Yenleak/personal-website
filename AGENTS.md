@@ -30,23 +30,30 @@ evidence/               AI exchange log and screenshots
 # Run locally (fetch() needs http, not file://)
 python3 -m http.server 8000      # then open http://localhost:8000/?lang=kk
 
-# Validate JSON files have identical keys
+# Validate JSON files have identical keys / copy Kazakh text into the HTML fallback
 python3 scripts/check_i18n.py
+python3 scripts/sync_fallback.py
+
+# Run the 17 automated acceptance tests (needs Python Playwright + Chrome)
+python3 tests/run_tests.py                                   # against http://localhost:8765
+python3 tests/run_tests.py https://yenglik-sailaukhan.freedev.app
 
 # Render diagrams (optional, needs @mermaid-js/mermaid-cli)
 mmdc -i diagrams/sitemap.mmd -o diagrams/sitemap.png
 ```
-Deployment: upload everything except `docs/`, `diagrams/`, `prompts/`, `evidence/`, `scripts/` to `htdocs/` on InfinityFree (File Manager or FTP).
+Deployment: upload everything except `docs/`, `diagrams/`, `prompts/`, `evidence/`, `scripts/`, `tests/` to `htdocs/` on InfinityFree (File Manager or FTP).
 
 ## Conventions
 - **HTML:** semantic elements, one `h1`, every image has `alt` (+ `data-i18n-alt`), `width`/`height` set, `loading="lazy"` except the hero photo.
 - **i18n:** every visible string has a `data-i18n="section.key"` key present in all three JSON files. Insert with `textContent` only. Never hard-code RU/EN text in HTML.
-- **CSS:** use custom properties from `:root`; mobile-first; breakpoints 768 px and 1024 px; BEM-like class names (`card`, `card__title`, `timeline__item`); respect `prefers-reduced-motion`.
-- **JS:** vanilla, `"use strict"`, no globals except a single `window.I18N` API; no dependencies.
+- **CSS:** use custom properties from `:root`; mobile-first; breakpoints 400 px (header), 768 px, 1024 px, 1200 px (full nav bar); BEM-like class names (`card`, `card__title`, `timeline__item`); respect `prefers-reduced-motion`.
+- **JS:** vanilla, `"use strict"`, no globals except `window.YS.i18n` (init, setLanguage, t, getLanguage); no dependencies; each feature in `main.js` starts inside its own try/catch.
 - **Content rules:** only facts from `docs/02_content_privacy_ethics.md`; never add grades, phone numbers, addresses, IDs or documents; never invent achievements.
 - **Links:** external links use `target="_blank" rel="noopener noreferrer"`.
 - **Commits:** imperative, meaningful, with requirement IDs when relevant, e.g. `feat(i18n): persist language in localStorage (FR-03)`.
 - **Secrets:** never commit passwords, FTP credentials or `.env` files.
+- **Contact address** `y_sailaukhan@kbtu.kz` appears in `index.html` (link) and `js/contact.js` (`TO`): change both together.
+- **Security:** `.htaccess` sends a Content-Security-Policy (`script-src 'self'`, `style-src 'self'`): no inline `<script>`, no `style=""` attributes, no third-party URLs.
 
 ## Acceptance criteria (summary)
 - All FR/NFR acceptance criteria in `docs/01_requirements_and_agile_plan.md` pass on the deployed HTTPS site.
