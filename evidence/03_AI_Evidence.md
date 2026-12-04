@@ -3,7 +3,8 @@
 **Student:** Yenglik Sailaukhan · Information Systems, SITE, KBTU  
 **Course:** Software Engineering — TSIS #01 (personal website through a documented vibe-coding workflow)  
 **Live site:** https://yenglik-sailaukhan.freedev.app · **Repository:** https://github.com/Yenleak/personal-website  
-**Period:** 1–5 December 2026
+**Period:** 1–5 December 2026  
+**Vibe-coding platform used:** **Bolt.new** (free plan, no subscription bought)
 
 ## How to read this document
 
@@ -33,6 +34,20 @@
 | 7 | 04.12 00:20 | Testing | Claude | Do Tasks 06 and 07, explain push | 19 automated tests, traceability table |
 | 8 | 04.12 00:25 | Review (agentic) | Claude sub-agent | Independent code review prompt | 14 findings: 11 accepted, 1 corrected, 1 rejected |
 | 9 | 04.12 12:15 | Deployment debugging | Claude | Why is the File Manager still empty? | Root cause (InfinityFree incident), workaround, backup plan |
+
+## AI-use record
+
+| # | Tool and date | Prompt summary | Output used | Problems found | Changes made | Verification sources |
+|---|---------------|----------------|-------------|----------------|--------------|----------------------|
+| 1 | Claude, 01.12 | Explain the assignment from 32 slide photos | Task breakdown and plan | Some slides missing (01/02 files, Agile) | Asked the teacher; later got the full brief PDF | Comparison with the slide photos and the full brief |
+| 2 | Claude, 01.12 | Choose a platform, what to do first | Bolt.new choice, questionnaire | — | — | Bolt.new, Lovable, v0 pricing pages |
+| 3 | Claude, 01.12 | Write T1–T3 and the Bolt prompt from my answers | docs/01–03, diagrams, initial prompt | UNT certificate is a document with scores | Excluded it; no login | My own answers; brief privacy rules; rendered Mermaid |
+| 4 | Bolt.new, 01.12 | Exact initial prompt (10 223 characters) | First version: 11 files | Kazakh not restored; banner always visible; switcher hidden on phone; Bolt branding/packages; token limit | Kept unchanged in git, fixed in later commits | Bolt preview; headless Chrome reproduction |
+| 5 | Claude, 01.12 | Clean and fix the Bolt ZIP | Fixed i18n.js/CSS, photos, translations, 9 commits | Header overflow in Kazakh at 1024 px | Menu below 1200 px | Screenshot at 5 widths; my Kazakh review |
+| 6 | Claude, 03.12 | Add books, songs, plays, background, quote | "My world" section, SVG background | Covers, e-books, poem text, posters are copyrighted; 3 song titles unconfirmed | Original CSS covers, notes, search links | Web search of song listings; copyright terms (author death dates) |
+| 7 | Claude, 04.12 | Do testing; explain push | tests/run_tests.py, traceability table | T01 failed for the last section (test logic) | Test corrected, reason documented | 19/19 automated tests; live-site screenshots |
+| 8 | Claude sub-agent, 04.12 | Independent code review with full context | 11 accepted fixes | R-07 fix would pop up the skip link; R-14 fragile | R-07 corrected, R-14 rejected | Each finding reproduced in Chrome |
+| 9 | Claude, 04.12 | Why the File Manager is empty | Steps + backup plan | InfinityFree incident for new accounts | Waited/tried steps, uploaded when it recovered | InfinityFree forum and status page; live site |
 
 ---
 

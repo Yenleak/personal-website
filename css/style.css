@@ -747,3 +747,9 @@ body { background: transparent; }
   .book__cover { width: 150px; margin: 0 auto 6px; }
   .book__body { text-align: left; }
 }
+
+/* Privacy statement (required content) */
+.privacy-note { margin-top: var(--space-3); padding: 16px 18px; border-left: 4px solid var(--sage); }
+.privacy-note h3 { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.05rem; color: var(--primary); }
+.privacy-note p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.site-footer a { color: inherit; }

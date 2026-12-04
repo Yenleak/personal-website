@@ -22,7 +22,7 @@
       "name": "Language switching KK → RU → EN → KK",
       "requirements": "FR-02 (AC-02b, AC-02c), Task 05",
       "expected": "All text, alt texts and page title match the selected dictionary; back to Kazakh restores Kazakh",
-      "actual": "ru: 175/175 strings, title ok; en: 175/175 strings, title ok; kk: 175/175 strings, title ok",
+      "actual": "ru: 178/178 strings, title ok; en: 178/178 strings, title ok; kk: 178/178 strings, title ok",
       "result": "PASS"
     },
     {
@@ -126,7 +126,7 @@
       "name": "Performance budget",
       "requirements": "NFR-06",
       "expected": "Each photo ≤ 200 KB; whole page ≤ 1.5 MB; below-the-fold images lazy-loaded",
-      "actual": "largest photo 132 KB; total page weight 597 KB; lazy images 6/7; DOMContentLoaded 50 ms (local)",
+      "actual": "largest photo 132 KB; total page weight 599 KB; lazy images 6/7; DOMContentLoaded 42 ms (local)",
       "result": "PASS"
     },
     {
@@ -140,9 +140,9 @@
     {
       "id": "T18",
       "name": "Content completeness, no grades",
-      "requirements": "FR-04–FR-10, FR-15, AC-05b, NFR-04",
-      "expected": "5 semesters (5th in progress), 6 photos in order, 5 achievements, 3 experience, 8 interests, 4 plans, 3 books, 8 songs, 3 plays; no grades/GPA",
-      "actual": "{'semesters': 5, 'inProgress': True, 'photos': '01,02,03,04,05,06', 'achievements': 5, 'experience': 3, 'interests': 8, 'plans': 4, 'books': 3, 'songs': 8, 'plays': 3, 'gradeWords': 0}",
+      "requirements": "FR-04–FR-10, FR-15, FR-16, AC-05b, NFR-04",
+      "expected": "5 semesters (5th in progress), 6 photos in order, 5 achievements, 3 experience, 8 interests, 4 plans, 3 books, 8 songs, 3 plays; privacy statement + footer link; no grades/GPA",
+      "actual": "{'semesters': 5, 'inProgress': True, 'photos': '01,02,03,04,05,06', 'achievements': 5, 'experience': 3, 'interests': 8, 'plans': 4, 'books': 3, 'songs': 8, 'plays': 3, 'privacy': True, 'gradeWords': 0}",
       "result": "PASS"
     },
     {

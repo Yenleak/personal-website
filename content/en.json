@@ -249,10 +249,15 @@
     "mailEmail": "Email"
   },
   "footer": {
-    "text": "© 2026 Yenglik Sailaukhan. Made with care in Almaty."
+    "text": "© 2026 Yenglik Sailaukhan. Made with care in Almaty.",
+    "privacyLink": "Privacy"
   },
   "banner": {
     "close": "Close"
   },
-  "top": "Back to top"
+  "top": "Back to top",
+  "privacy": {
+    "title": "Privacy",
+    "text": "This site uses no cookies, analytics or tracking tools. The contact form does not send or store any data on a server: it only opens your own email app. Only your chosen language is saved in your browser. I do not publish my phone number, address, grades or documents. The photos on this site are my own personal photos; please do not copy them without permission."
+  }
 }

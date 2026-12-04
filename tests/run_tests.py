@@ -375,14 +375,15 @@ async def main():
             books: document.querySelectorAll('#world .book').length,
             songs: document.querySelectorAll('#world .song').length,
             plays: document.querySelectorAll('#world .play').length,
+            privacy: !!document.querySelector('#privacy p') && document.querySelector('#privacy p').textContent.length > 100 && !!document.querySelector('footer a[href="#privacy"]'),
             gradeWords: (document.body.innerText.match(/GPA|grade point|\b[A-F][+-]?\s*\(|\b[0-4]\.\d{1,2}\s*\/\s*4/gi) || []).length
         })""")
         await ctx.close()
         ok = (c["semesters"] == 5 and c["inProgress"] and c["photos"] == "01,02,03,04,05,06" and c["achievements"] >= 5
               and c["experience"] == 3 and c["interests"] == 8 and c["plans"] == 4 and c["books"] == 3 and c["songs"] == 8
-              and c["plays"] == 3 and c["gradeWords"] == 0)
-        record("T18", "Content completeness, no grades", "FR-04–FR-10, FR-15, AC-05b, NFR-04",
-               "5 semesters (5th in progress), 6 photos in order, 5 achievements, 3 experience, 8 interests, 4 plans, 3 books, 8 songs, 3 plays; no grades/GPA",
+              and c["plays"] == 3 and c["privacy"] and c["gradeWords"] == 0)
+        record("T18", "Content completeness, no grades", "FR-04–FR-10, FR-15, FR-16, AC-05b, NFR-04",
+               "5 semesters (5th in progress), 6 photos in order, 5 achievements, 3 experience, 8 interests, 4 plans, 3 books, 8 songs, 3 plays; privacy statement + footer link; no grades/GPA",
                str(c), ok)
 
         # T19 Back-to-top button (FR-14)

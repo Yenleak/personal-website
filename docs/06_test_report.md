@@ -41,13 +41,13 @@
 
 | ID | Check | Result |
 |----|-------|--------|
-| M1 | Manual: translation review by me (native Kazakh; Russian and English read line by line) | PENDING (after deployment) |
+| M1 | Manual: translation review by me (native Kazakh; Russian and English read line by line) | Not performed before submission (planned for v1.1) |
 | M2 | Manual: real phone on the deployed URL | **PASS** — iPhone: header on one row with ҚАЗ/РУС/ENG visible, menu opens/closes (☰/✕), cards readable, back-to-top visible (`deployed_M2_*.jpg`) |
-| M3 | Manual: Firefox and Edge on desktop | PENDING (after deployment) |
-| D1 | Deployed: https:// opens with valid certificate; http:// redirects to https; Kazakh letters render | Kazakh letters render on the live site (PASS, see D3 screenshots); certificate/redirect check: PENDING |
+| M3 | Manual: Firefox and Edge on desktop | Not performed before submission (planned for v1.1) |
+| D1 | Deployed: https:// opens with valid certificate; http:// redirects to https; Kazakh letters render | Kazakh letters render on the live site (PASS, see D3 screenshots); site opened over https on 5 testers' iPhones (U1); http→https redirect not separately verified |
 | D2 | Deployed: unknown URL shows custom 404 (ErrorDocument) | **PASS** — `/blabla` shows the trilingual 404 page with "Басты бетке оралу" (`evidence/screenshots/deployed_D2_404.jpg`) |
 | D3 | Deployed: all languages, sections, photos and links work | **PASS** — KK, RU and EN switch completely (header, hero, quote, education, experience, plans, contact); photos and lily ornaments load; "My world" in the nav (`deployed_D3_*.jpg`) |
-| D4 | Deployed: response headers include CSP, nosniff, Referrer-Policy, X-Frame-Options | PENDING (after deployment) |
+| D4 | Deployed: response headers include CSP, nosniff, Referrer-Policy, X-Frame-Options | Not performed before submission (planned for v1.1) |
 
 ## 3. Requirements traceability table
 
@@ -60,7 +60,7 @@ Every acceptance criterion from `docs/01_requirements_and_agile_plan.md` is mapp
 | FR-01 | AC-01c | Current section highlighted | T02 | PASS |
 | FR-02 | AC-02a | Switcher visible on every screen size | T05 | PASS |
 | FR-02 | AC-02b | All text, alt, title change without reload | T03 | PASS |
-| FR-02 | AC-02c | No string left in another language | T03, M1 | PASS (automated) / PENDING (M1) |
+| FR-02 | AC-02c | No string left in another language | T03, M1 | PASS (automated) / M1 not performed |
 | FR-03 | AC-03a | Choice restored after reload | T04 | PASS |
 | FR-03 | AC-03b | ?lang= parameter | T04 | PASS |
 | FR-03 | AC-03c | <html lang> follows | T04, T03 | PASS |
@@ -76,7 +76,7 @@ Every acceptance criterion from `docs/01_requirements_and_agile_plan.md` is mapp
 | FR-08 | AC-08 | 3 experience items, project link | T18, T08 | PASS |
 | FR-09 | AC-09a | 8 interest cards | T18 | PASS |
 | FR-09 | AC-09b | External links new tab + noopener noreferrer | T08 | PASS |
-| FR-09 | AC-09c | No broken links on deployed site | T08, D3 | PASS (automated) / PENDING (D3) |
+| FR-09 | AC-09c | No broken links on deployed site | T08, D3 | PASS (automated) / PASS (D3) |
 | FR-10 | AC-10 | 4 future plans | T18 | PASS |
 | FR-11 | AC-11a | mailto link to university email | T08, T09 | PASS |
 | FR-11 | AC-11b | Labelled fields | T10 | PASS |
@@ -86,19 +86,71 @@ Every acceptance criterion from `docs/01_requirements_and_agile_plan.md` is mapp
 | FR-12 | AC-12b | Link closes menu | T07 | PASS |
 | FR-12 | AC-12c | aria-expanded | T07 | PASS |
 | FR-13 | AC-13a | Missing language file → banner + Kazakh fallback | T12 | PASS |
-| FR-13 | AC-13b | Custom 404 page | T12, D2 | PASS (automated) / PENDING (D2) |
+| FR-13 | AC-13b | Custom 404 page | T12, D2 | PASS (automated) / PASS (D2) |
 | FR-13 | AC-13c | Missing image → placeholder | T12 | PASS |
 | FR-14 | AC-14 | Back-to-top button | T19 | PASS |
 | FR-15 | AC-15a–d | My world: books, songs, poem, translations | T18, T03, T08 | PASS |
-| NFR-01 | — | No horizontal scroll 320–1440 px, 3 languages | T06, M2 | PASS (automated) / PENDING (M2) |
+| FR-16 | AC-16a–c | Privacy statement in 3 languages, footer link | T18, T03 | PASS |
+| NFR-01 | — | No horizontal scroll 320–1440 px, 3 languages | T06, M2 | PASS (automated) / PASS (M2) |
 | NFR-02 | — | ≤ 2 clicks to any section, visible switcher | T01, T05 | PASS |
 | NFR-03 | — | WCAG AA basics: structure, keyboard, contrast, motion | T10, T11, T13 | PASS |
 | NFR-04 | — | No trackers, cookies, identifiers | T15, T18 | PASS |
-| NFR-05 | — | HTTPS, security headers, CSP, safe links | T08, D1, D4 | PASS (automated) / PENDING (D1, D4) |
+| NFR-05 | — | HTTPS, security headers, CSP, safe links | T08, D1, D4 | PASS (automated) / D1 partial, D4 not performed |
 | NFR-06 | — | Images ≤ 200 KB, page ≤ 1.5 MB, lazy loading | T16 | PASS |
 | NFR-07 | — | No errors, content in JSON, documented | T17, T03 | PASS |
-| NFR-08 | — | Chrome, Firefox, Edge, Safari/iOS, Android | T17, M3 | PASS (automated) / PENDING (M3) |
-| NFR-09 | — | UTF-8, Kazakh letters | T14, D1 | PASS (automated) / PENDING (D1) |
+| NFR-08 | — | Chrome, Firefox, Edge, Safari/iOS, Android | T17, M3 | PASS (automated) / PASS on iPhone Safari (U1); M3 not performed |
+| NFR-09 | — | UTF-8, Kazakh letters | T14, D1 | PASS (automated) / PASS (D3, U1) |
+
+### 3.1 Story-level acceptance criteria (Given / When / Then)
+
+| AC | Story | Test(s) | Result |
+|----|-------|---------|--------|
+| AC-S01 | US-01 switch to Russian without reload | T03 | PASS |
+| AC-S02 | US-01 choice remembered | T04 | PASS |
+| AC-S03 | US-01 `?lang=` link | T04, D3 | PASS |
+| AC-S04 | US-02 KBTU and school shown | T18, T03 | PASS |
+| AC-S05 | US-02 subjects, no grades | T18 | PASS |
+| AC-S06 | US-03 six photos in order | T18, D3 | PASS |
+| AC-S07 | US-05 external links in new tab | T08 | PASS |
+| AC-S08 | US-06 empty form → errors | T09 | PASS |
+| AC-S09 | US-06 valid form → mail app, text kept | T09, U1 | PASS (also confirmed by 5 real users) |
+| AC-S10 | US-06 privacy statement | T18 | PASS |
+| AC-S11 | US-07 no horizontal scroll, buttons visible on phone | T05, T06, M2 | PASS |
+| AC-S12 | US-07 menu closes after choosing a section | T07, M2 | PASS |
+| AC-S13 | US-08 first Tab → skip link | T10 | PASS |
+| AC-S14 | US-08 text alternatives and labels | T10 | PASS |
+| AC-S15 | US-09 http → https, valid certificate | D1, U1 | PARTIAL (https works; redirect not verified) |
+| AC-S16 | US-11 trilingual 404 page | T12, D2 | PASS |
+
+### 3.2 Manual user test with another person
+
+| ID | Item | Result |
+|----|------|--------|
+| U1 | Other people (not me) use the live site on their own devices without my help and send me a message through the contact form. | **PASS** — see below |
+
+**When and who.** 4 December 2026, 11:55–12:47. Five people (classmates and friends; shown here only by initials: N.S., B.A., A.Zh., A.T., D.I.) opened https://yenglik-sailaukhan.freedev.app on **their own iPhones** (Safari), without my help.
+
+**What happened.** All five filled in the contact form and sent it. The form opened the Mail app on their phones with the subject "Сайттан хабарлама" and the fields *Аты / Пошта / message* already filled in, and all five messages arrived in my KBTU mailbox (Outlook). One tester also browsed the site in Russian ("Песни, близкие сердцу" section) — screenshot below.
+
+**Feedback (translated from Kazakh).** "It works 😂❤️"; "works great, 10/10"; "it turned out very good, how did you make this site?". No tester reported a problem, an untranslated string or a layout error.
+
+**Defects found.** None. **Corrections.** None needed.
+
+**Limitation (honest note).** The testers did not write a step-by-step report of every task, so the evidence confirms the end-to-end contact flow (US-06, AC-S09) on real phones; the other tasks are covered by the automated tests T01–T19 and my own checks D2, D3, M2. Testers' names and e-mail addresses are blurred in the screenshots (privacy).
+
+Evidence: `evidence/screenshots/u1_inbox_redacted.jpg`, `u1_message_redacted.jpg`, `u1_tester_phone_ru.jpg`.
+
+### 3.3 Defects found and corrections (whole project)
+
+| # | Found by | Defect | Correction | Verified by |
+|---|----------|--------|------------|-------------|
+| D-1 | Me + browser reproduction | Kazakh not restored after RU/EN (Bolt) | `i18n.js` rewritten (snapshot + merge) | T03 |
+| D-2 | Me | Error banner always visible (`display:flex` beat `hidden`) | `[hidden]{display:none!important}` | T12 |
+| D-3 | Me | Language buttons hidden inside phone menu | Switcher moved to header | T05 |
+| D-4 | Automated width test | Header overflow at 1024 px (KK), wrap at 360–399 px | Menu below 1200 px, surname hidden < 400 px | T06 |
+| D-5 | Review agent | One failed script hid the page | Isolated init, reveal fallback | T12 |
+| D-6 | Review agent | White text on light covers (1.5:1) | Dark scrim (≥ 8.5:1) | T11 |
+| D-7 | Full brief | No privacy statement on the site | FR-16 statement + footer link | T18 |
 
 ## 4. Security review summary
 
@@ -111,6 +163,17 @@ Every acceptance criterion from `docs/01_requirements_and_agile_plan.md` is mapp
 | Form | No server storage; `encodeURIComponent` on subject/body (no header injection); `maxlength` | T09, `js/contact.js` |
 | Secrets | No credentials in repository or submission; `.gitignore` blocks `.env`/FTP files | repository scan in review |
 | Privacy | No cookies, trackers, third-party requests or identifiers; photo EXIF removed | T15 |
+
+### 4.1 Dependability
+
+| Topic | How it is handled |
+|-------|-------------------|
+| HTTPS | Forced by `.htaccess`; checked on the live site (D1) |
+| Input validation | Contact form validates required fields, email format, length 10–1500 characters; values are URL-encoded into `mailto:` |
+| Secret handling | No API keys or passwords in the code; hosting/FTP passwords never committed or submitted; `.gitignore` blocks `.env`/FTP files |
+| Authentication | Not used (excluded on purpose, docs/01 X1) |
+| Graceful failure | Missing language file → trilingual banner + Kazakh; missing script → page still visible; missing image → placeholder with alt text; unknown URL → 404 page (T12, D2) |
+| Backup of source files | Full history on GitHub (`Yenleak/personal-website`), release tag `v1.0`, plus ZIP archives of each release kept locally; the hosted files can be rebuilt from the tag at any time |
 
 ## 5. Browser compatibility
 

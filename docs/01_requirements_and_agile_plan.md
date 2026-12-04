@@ -100,6 +100,7 @@ Priority uses MoSCoW (M = Must, S = Should, C = Could).
 | **FR-12** | On small screens the navigation shall collapse into a menu button. | M | AC-12a: Below 1200 px a "menu" button toggles the nav (Kazakh labels are long; the full bar needs ≥ 1200 px). AC-12b: Selecting a link closes the menu. AC-12c: The button exposes `aria-expanded`. |
 | **FR-13** | The site shall handle errors gracefully. | S | AC-13a: If a language file fails to load, a visible message appears and the page falls back to the built-in Kazakh text. AC-13b: Unknown URLs show a custom 404 page with a link home. AC-13c: A missing image shows a styled placeholder instead of a broken icon. |
 | **FR-14** | A "back to top" control shall appear after scrolling down. | C | AC-14: Button appears after 600 px of scroll and returns to top. |
+| **FR-16** | The Contact section shall contain a short privacy statement in all three languages, linked from the footer (required website content, added 4 Dec 2026 after reading the full brief). | M | AC-16a: Statement explains: no cookies/analytics, form stores nothing, only the language choice is saved locally, no phone/address/grades/documents, photos not to be copied. AC-16b: Footer link "Privacy" jumps to it. AC-16c: Translated KK/RU/EN. |
 | **FR-15** | A "My world" section shall present favourite books, songs, a poem, K-dramas and plays (added 3 Dec 2026 at my request, Sprint 2). | S | AC-15a: 3 books with original CSS covers and notes; only public-domain text is quoted. AC-15b: 8 songs with title, artist and a link that opens in a new tab. AC-15c: favourite poem shown by title/author/note only (no copyrighted text). AC-15d: all strings translated in KK/RU/EN. |
 
 ## 9. Non-functional requirements
@@ -139,6 +140,26 @@ A compressed Scrum-style plan: four short sprints (one or two days each) with a 
 | US-11 | As a visitor, I want helpful messages when something fails (404, missing file). | FR-13 | S | 2 |
 | US-12 | As a maintainer, I want content separate from code and documented. | NFR-07 | M | 2 |
 
+### 10.2.1 User stories with Given / When / Then acceptance criteria
+
+Stable IDs: requirements `FR-xx`/`NFR-xx`, stories `US-xx`, story-level acceptance criteria `AC-Sxx` (the detailed checks inside each requirement are `AC-01a`, `AC-02b`, … in §8–9). Every `AC-Sxx` is mapped to a test in `docs/06_test_report.md`.
+
+| Story | Acceptance criteria (Given / When / Then) | Traces to |
+|-------|-------------------------------------------|-----------|
+| **US-01** Read the site in my language | **AC-S01** Given a visitor on the page in Kazakh, when they press РУС, then every visible text, alt text and the page title change to Russian without a reload. **AC-S02** Given a visitor who chose ENG, when they reload or open the site later, then the site opens in English. **AC-S03** Given a link ending in `?lang=ru`, when it is opened, then the page is shown in Russian. | FR-02, FR-03 |
+| **US-02** See university, major and subjects | **AC-S04** Given the Education section, when it is displayed, then KBTU (SITE, Information Systems, 2024–present) and the school (2013–2024) are shown. **AC-S05** Given the subject list, when the visitor opens a semester, then the subjects appear and no grade or GPA is shown anywhere. | FR-04, FR-05 |
+| **US-03** Follow the life-journey timeline | **AC-S06** Given the Journey section, when the visitor scrolls to it, then six photos appear in chronological order with captions and translated alt text. | FR-06 |
+| **US-05** Open links to interests | **AC-S07** Given an interest or song card with a link, when the visitor clicks it, then the external page opens in a new tab and the site stays open. | FR-09, FR-15 |
+| **US-06** Contact without a phone number | **AC-S08** Given the contact form, when it is sent empty, then an error message in the current language is shown under each field and nothing is sent. **AC-S09** Given valid name, email and message, when Send is pressed, then the visitor's email app opens with a pre-filled message and the typed text stays in the form. **AC-S10** Given the Contact section, when the visitor reads it, then a privacy statement explains what is (not) collected. | FR-11, FR-16 |
+| **US-07** Use the site on a phone | **AC-S11** Given a 320–430 px screen, when the page loads, then there is no horizontal scrolling and the language buttons are visible. **AC-S12** Given the menu button, when it is tapped and a section is chosen, then the menu closes and the section is shown. | NFR-01, FR-12, FR-02 |
+| **US-08** Navigate with keyboard or screen reader | **AC-S13** Given a keyboard user, when they press Tab first, then the "skip to content" link gets visible focus. **AC-S14** Given a screen-reader user, when they reach any image or form field, then it has a text alternative or label. | NFR-03 |
+| **US-09** Visit the site safely over HTTPS | **AC-S15** Given the public address, when it is opened with http://, then the browser ends on the https:// site with a valid certificate. | NFR-05, Task 08 |
+| **US-11** Get help when something fails | **AC-S16** Given an unknown address on the site, when it is opened, then a trilingual 404 page with a link home is shown. | FR-13 |
+
+### 10.2.2 Prioritised backlog
+
+Priority order used for the iterations (MoSCoW, then dependency): US-01 → US-02 → US-07 → US-06 → US-03 → US-08 → US-09 → US-04 → US-11 → US-05 → US-12 → US-10, then FR-15 ("My world", added in iteration 2) and FR-16 (privacy statement, added in iteration 3).
+
 ### 10.3 Sprint plan
 
 | Sprint | Dates | Goal | Stories / tasks | Deliverables |
@@ -149,6 +170,24 @@ A compressed Scrum-style plan: four short sprints (one or two days each) with a 
 | **Sprint 3: Launch** | 5 Dec | Live on HTTPS | InfinityFree account & subdomain, SSL, upload via File Manager/FTP; deployed-site checks in all languages; final commit | Public HTTPS URL, `04_Demo.txt` |
 | **Buffer & Submit** | 6 Dec | Submission package | Assemble `03_AI_Evidence.pdf`, `04_Demo.txt` and other files; final check | Submission |
 
-### 10.4 Definition of Done (project level)
+### 10.4 Iterations: what changed after each one
+
+| Iteration | Dates | Delivered | What changed afterwards (and why) |
+|-----------|-------|-----------|-----------------------------------|
+| **1 — Requirements, design, first build** | 1 Dec | T1–T3 documents, Bolt.new first version, clean-up, photos, translations | Bolt's version failed AC-S01 (Kazakh not restored) and AC-S11 (language buttons hidden on phones) → `i18n.js` rewritten, switcher moved to header; menu breakpoint moved from 768 px to 1200 px because Kazakh labels overflowed at 1024 px (requirement AC-12a updated). |
+| **2 — Content and quality** | 3–4 Dec | "My world" section (new FR-15), original background, 19 automated tests, agentic review | New content requested by me (books, songs, plays) → FR-15 added with copyright-safe criteria; review found 14 issues → 11 accepted, 1 corrected, 1 rejected; contact form now keeps the typed text (AC-11d changed). |
+| **3 — Launch and full brief** | 4–5 Dec | Deployment to InfinityFree, deployed checks, user test with another person, release tag | Reading the complete brief added: privacy statement (FR-16), Given/When/Then stories (§10.2.1), user test, reflection; InfinityFree incident delayed upload by one day (recorded in known limitations). |
+
+### 10.5 Teacher supervision checkpoints
+
+| Checkpoint | Evidence prepared | Teacher feedback / what changed |
+|------------|-------------------|--------------------------------|
+| #01 Requirements approval | This document (scope, public/private content, stories, criteria, backlog) | Lecture briefing on 1 Dec only; no individual feedback recorded. |
+| #02 Design approval | `docs/03` sitemap, wireframes, UML, architecture, multilingual plan | No individual feedback recorded. |
+| #03 Prototype review | Bolt.new first version, repository structure, risks R1–R8 | No individual feedback recorded. |
+| #04 Quality review | `docs/06` traceability and tests, `docs/07` agentic review | No individual feedback recorded. |
+| #05 Launch review | Public URL, `docs/08` launch evidence and reflection, demonstration | At the demonstration. |
+
+### 10.6 Definition of Done (project level)
 
 All Must requirements pass their acceptance criteria on the deployed HTTPS site; no untranslated or placeholder text; no private data; documentation and AI evidence complete.
