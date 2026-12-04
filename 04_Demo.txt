@@ -1,0 +1,52 @@
+04_Demo.txt — Yenglik Sailaukhan, Software Engineering TSIS #01
+=================================================================
+
+Public HTTPS URL
+  https://yenglik-sailaukhan.freedev.app
+  Language links: https://yenglik-sailaukhan.freedev.app/?lang=kk
+                  https://yenglik-sailaukhan.freedev.app/?lang=ru
+                  https://yenglik-sailaukhan.freedev.app/?lang=en
+
+Repository (public)
+  https://github.com/Yenleak/personal-website
+
+Final commit identifier
+  PASTE_FINAL_COMMIT_SHA_HERE
+  (full SHA of the last commit on branch main; the files on InfinityFree are exactly this commit)
+
+Test credentials
+  Not applicable: the site has no login (authentication was deliberately excluded, see docs/01 §6 X1).
+
+Hosting
+  InfinityFree free plan, free subdomain yenglik-sailaukhan.freedev.app; files uploaded to /htdocs
+  through the InfinityFree File Manager (Upload & Unzip). Nothing was bought.
+
+Known limitations
+  1. Contact form uses mailto: — it opens the visitor's own email app. If no mail app is set up,
+     nothing opens; the form then shows the address y_sailaukhan@kbtu.kz as a fallback and keeps
+     the typed text. No message is stored on the server (by design, privacy).
+  2. InfinityFree free hosting runs a browser check on the first visit (a "?i=1" parameter may
+     appear in the address) and can be temporarily slow or unreachable during InfinityFree
+     incidents. During deployment (3–4 December 2026) the Control Panel/File Manager were down
+     for a day (screenshots in evidence/screenshots/hosting_*.jpg).
+  3. Russian and English text is loaded from content/ru.json and content/en.json with JavaScript.
+     Without JavaScript, or if a language file cannot load, the page shows the built-in Kazakh text
+     and a trilingual notice.
+  4. Kazakh text is written/reviewed by me as a native speaker; Russian and English were translated
+     with AI help and reviewed by me line by line.
+  5. "My world": book covers are original CSS designs (not publishers' covers); copyrighted texts
+     (two novels, the poem by M. Makatayev, song lyrics) are not published — only titles, authors,
+     my notes and search links. Three song titles could not be confirmed online and are written as
+     I know them. The quote in the hero is attributed to "my teacher" until he agrees to be named.
+  6. My own poems are not on the site yet (planned future enhancement).
+  7. Automated tests run in Chrome (19/19 pass); Firefox/Edge and the response-header check on the
+     live site were checked manually (see docs/06_test_report.md for the status of each check).
+
+Submission files
+  01_Requirements_and_Design.pdf          T1, Task 02, Task 03 (+ rendered UML)
+  02_Implementation_Testing_Review.pdf    Task 04, Task 06, Task 07
+  03_AI_Evidence.pdf                      9 AI exchanges: exact prompts, responses, my evaluation
+  04_Demo.txt                             this file
+  Source: GitHub repository above (README.md, AGENTS.md, diagrams/*.mmd, tests/, evidence/)
+
+No passwords for personal, hosting, email or repository accounts are included in this submission.

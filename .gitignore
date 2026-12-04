@@ -8,3 +8,4 @@ ftp*.txt
 Thumbs.db
 .vscode/
 node_modules/
+submission/

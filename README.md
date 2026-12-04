@@ -2,7 +2,7 @@
 
 Trilingual (Қазақша / Русский / English) personal website built for **Software Engineering, TSIS #01** at KBTU through a documented vibe-coding workflow.
 
-- **Live site:** _to be added after deployment (InfinityFree, HTTPS)_
+- **Live site:** https://yenglik-sailaukhan.freedev.app (InfinityFree, HTTPS)
 - **Author:** Yenglik Sailaukhan · Information Systems, SITE, KBTU · [GitHub @Yenleak](https://github.com/Yenleak)
 
 ## Features

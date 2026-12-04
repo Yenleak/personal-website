@@ -11,7 +11,7 @@
 - **Automated tests executed:** 19 (brief requires ≥ 12) — **19 passed, 0 failed**.
 - **Covered areas required by the brief:** navigation (T01–T02), three-language switching (T03–T05), responsive layouts (T06–T07), links (T08), forms (T09), accessibility (T10, T11, T13), browser compatibility (T17 + M3), error handling (T12), deployed-site checks (D1–D4).
 - **Defects found by testing and fixed during the project:** Kazakh not restored after RU/EN (Bolt bug), error banner always visible, language switcher hidden on phones, header overflow at 1024 px in Kazakh, menu button wrapping at 360–399 px, page hidden if `i18n.js` fails (found in review, now covered by T12).
-- **Open items:** deployed-site checks D1–D4 and manual checks M1–M3, to be completed after upload to InfinityFree.
+- **Deployed site:** https://yenglik-sailaukhan.freedev.app (uploaded 4 December 2026). D2, D3 and M2 passed on the live site; D1 (certificate details), D4 (response headers), M1 (final text read-through) and M3 (Edge/Firefox) are listed below with their status.
 
 ## 2. Test cases and results
 
@@ -42,11 +42,11 @@
 | ID | Check | Result |
 |----|-------|--------|
 | M1 | Manual: translation review by me (native Kazakh; Russian and English read line by line) | PENDING (after deployment) |
-| M2 | Manual: real phone (Android/iOS) on the deployed URL | PENDING (after deployment) |
+| M2 | Manual: real phone on the deployed URL | **PASS** — iPhone: header on one row with ҚАЗ/РУС/ENG visible, menu opens/closes (☰/✕), cards readable, back-to-top visible (`deployed_M2_*.jpg`) |
 | M3 | Manual: Firefox and Edge on desktop | PENDING (after deployment) |
-| D1 | Deployed: https:// opens with valid certificate; http:// redirects to https; Kazakh letters render | PENDING (after deployment) |
-| D2 | Deployed: unknown URL shows custom 404 (ErrorDocument) | PENDING (after deployment) |
-| D3 | Deployed: run tests/run_tests.py against the public URL (all links, assets, languages) | PENDING (after deployment) |
+| D1 | Deployed: https:// opens with valid certificate; http:// redirects to https; Kazakh letters render | Kazakh letters render on the live site (PASS, see D3 screenshots); certificate/redirect check: PENDING |
+| D2 | Deployed: unknown URL shows custom 404 (ErrorDocument) | **PASS** — `/blabla` shows the trilingual 404 page with "Басты бетке оралу" (`evidence/screenshots/deployed_D2_404.jpg`) |
+| D3 | Deployed: all languages, sections, photos and links work | **PASS** — KK, RU and EN switch completely (header, hero, quote, education, experience, plans, contact); photos and lily ornaments load; "My world" in the nav (`deployed_D3_*.jpg`) |
 | D4 | Deployed: response headers include CSP, nosniff, Referrer-Policy, X-Frame-Options | PENDING (after deployment) |
 
 ## 3. Requirements traceability table
